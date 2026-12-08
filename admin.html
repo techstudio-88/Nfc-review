@@ -37,7 +37,7 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 <textarea id="clientText" style="width:100%;min-height:190px;border:1px solid #dfe8e2;background:#fff;border-radius:11px;padding:12px;color:var(--ink);resize:vertical" placeholder="Business Name: Sharma Sweets&#10;Phone: 9876543210&#10;WhatsApp: 9876543210&#10;Address: Main Market, Meerut&#10;Category: Sweets&#10;Opening Hours: 9 AM - 10 PM&#10;Instagram: https://instagram.com/...&#10;Website: https://...&#10;UPI: sharma@upi"></textarea>
 <div class="actions"><button class="btn primary" id="autofill">Auto-fill form ↓</button><button class="btn secondary" id="clearPaste">Clear text</button></div>
 <div class="help">Recognises common labels, Indian phone numbers, social links, categories, opening hours and UPI IDs. Works without  or paid APIs. Check the filled details before saving.</div></div>
-<div class="message" id="importMsg" role="status"></div></section><section class="panel">
+<div class="message" id="importMsg" role="status"></div><div id="autofillSummary" class="help" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7fbf8"></div></section><section class="panel">
 <div class="panel-head"><div><h2>Business profile</h2><p>Check the imported details. You only need to fill what is missing or incorrect.</p></div><span class="step">03</span></div>
 <div class="formgrid">
 <div class="field"><label for="name">SHOP / BUSINESS NAME *</label><input id="name" placeholder="e.g. Sharma Sweets" autocomplete="organization"></div>
@@ -106,6 +106,12 @@ $('theme').addEventListener('change',()=>setTheme($('theme').value));
 document.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',preview);el.addEventListener('change',preview)});
 $('pv').addEventListener('load',preview);
 $('phone').addEventListener('blur',()=>{if(!$('whatsapp').value){const w=normalizeWhatsApp($('phone').value);if(w)$('whatsapp').value=w;preview()}});
+function renderAutofillSummary(found){
+ const labels={name:'Business name',address:'Address',phone:'Phone',whatsapp:'WhatsApp',type:'Category',hours:'Opening hours',products:'Products / services',website:'Website',instagram:'Instagram',facebook:'Facebook',youtube:'YouTube',upi:'UPI ID',reviewUrl:'Google review link',tagline:'Tagline'};
+ const done=Object.keys(found).filter(k=>labels[k]),expected=['name','phone','address','type','hours','website','instagram','reviewUrl'],missing=expected.filter(k=>!found[k]&&!$(k)?.value);
+ const el=$('autofillSummary');el.style.display='block';
+ el.innerHTML='<b>Auto-fill summary</b><div style="margin-top:6px">'+done.map(k=>'✓ '+labels[k]).join(' · ')+'</div><div style="margin-top:6px;color:#8a5b16"><b>Still missing:</b> '+(missing.length?missing.map(k=>labels[k]).join(', '):'No key details missing')+'</div>';
+}
 function applyDetected(o){
  const keys=['name','address','phone','whatsapp','type','hours','products','tagline','website','instagram','facebook','youtube','upi','reviewUrl'];
  keys.forEach(k=>{if(o[k])setField(k,o[k])});
@@ -128,7 +134,7 @@ function detectClientDetails(raw){
  };
  for(const line of lines){
   const pos=line.search(/[:=]/);if(pos<1)continue;
-  const key=line.slice(0,pos).trim().toLowerCase().replace(/[^\\p{L} ]/gu,'').trim();
+  const key=line.slice(0,pos).trim().toLowerCase().replace(/[^\p{L} ]/gu,'').trim();
   const value=line.slice(pos+1).trim();if(!value)continue;
   for(const [field,names] of Object.entries(aliases)){if(names.includes(key)&&!out[field]){out[field]=value;break}}
  }
@@ -150,11 +156,12 @@ function detectClientDetails(raw){
  if(!out.upi){const m=text.match(/\b[A-Za-z0-9._-]{2,}@[A-Za-z]{2,}\b/);if(m)out.upi=m[0]}
  return out;
 }
-$('autofill').onclick=()=>{const raw=$('clientText').value.trim();if(!raw){message('importMsg','Paste the client’s details first.',true);return}const found=detectClientDetails(raw),count=Object.keys(found).length;if(!count){message('importMsg','Could not identify enough details. Try labels such as Name:, Phone:, Address: and Instagram:.',true);return}applyDetected(found);message('importMsg',count+' field(s) detected and filled. Review the form before saving.')};\n$('clientText').addEventListener('paste',()=>setTimeout(()=>$('autofill').click(),80));
-$('clearPaste').onclick=()=>{$('clientText').value='';message('importMsg','Paste box cleared.')};
-function reset(){locked=false;currentId='';currentLink='';for(const k of fields)if($(k))$(k).value='';$('clientText').value='';$('result').classList.remove('show');$('copy').hidden=true;setTheme('general');message('saveMsg','');message('importMsg','');preview();window.scrollTo({top:0,behavior:'smooth'})}
+$('autofill').onclick=()=>{const raw=$('clientText').value.trim();if(!raw){message('importMsg','Paste the client’s details first.',true);return}const found=detectClientDetails(raw),count=Object.keys(found).length;if(!count){message('importMsg','Could not identify enough details. Try labels such as Name:, Phone:, Address: and Instagram:.',true);return}applyDetected(found);message('importMsg',count+' field(s) detected and filled. Review the form before saving.');renderAutofillSummary(found)};
+$('clientText').addEventListener('paste',()=>setTimeout(()=>$('autofill').click(),80));
+$('clearPaste').onclick=()=>{$('clientText').value='';message('importMsg','Paste box cleared.');$('autofillSummary').style.display='none'};
+function reset(){locked=false;currentId='';currentLink='';for(const k of fields)if($(k))$(k).value='';$('clientText').value='';$('result').classList.remove('show');$('copy').hidden=true;setTheme('general');message('saveMsg','');message('importMsg','');$('autofillSummary').style.display='none';preview();window.scrollTo({top:0,behavior:'smooth'})}
 $('newShop').onclick=reset;
-$('save').onclick=async()=>{try{const d=data();if(!d.name)throw Error('Shop name is required. It must be the actual business name, not its address.');if(isAddressLike(d.name))throw Error('This looks like an address, not a shop name. Enter the actual business name.');if(!d.id||d.id.length<2)throw Error('Add a short page link name.');message('saveMsg','Saving your review page…');await api({action:'save',shop:d,isNew:!currentId});locked=true;$('id').readOnly=true;currentId=d.id;currentLink=location.origin+'/r/'+d.id;$('pageLink').href=currentLink;$('pageLink').textContent=currentLink;$('result').classList.add('show');$('copy').hidden=false;renderQr();message('saveMsg','Saved. Your shop page is live.');}catch(e){message('saveMsg',e.message,true)}};
+$('save').onclick=async()=>{try{const d=data();if(!d.name)throw Error('Shop name is required. It must be the actual business name, not its address.');if(isAddressLike(d.name))throw Error('This looks like an address, not a shop name. Enter the actual business name.');if(!d.id||d.id.length<2)throw Error('Add a short page link name.');const missing=['phone','address','reviewUrl'].filter(k=>!d[k]);if(missing.length&&!confirm('Some useful details are missing: '+missing.join(', ')+'. Save this page anyway?'))return;message('saveMsg','Saving your review page…');await api({action:'save',shop:d,isNew:!currentId});locked=true;$('id').readOnly=true;currentId=d.id;currentLink=location.origin+'/r/'+d.id;$('pageLink').href=currentLink;$('pageLink').textContent=currentLink;$('result').classList.add('show');$('copy').hidden=false;renderQr();message('saveMsg','Saved. Your shop page is live.');}catch(e){message('saveMsg',e.message,true)}};
 function renderQr(){const target=$('qr');target.replaceChildren();new QRCode(target,{text:currentLink,width:120,height:120});}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(currentLink);message('saveMsg','Page link copied.')}catch{message('saveMsg','Copy is unavailable in this browser. Copy the link shown above.')}};
 $('downloadQr').onclick=()=>{const img=$('qr').querySelector('img'),canvas=$('qr').querySelector('canvas');const url=img?.src||canvas?.toDataURL();if(!url)return;const a=document.createElement('a');a.href=url;a.download=(currentId||'shop')+'-qr.png';a.click()};
