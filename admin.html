@@ -45,12 +45,12 @@ $('pass').onchange=()=>{const url=$('maps').value.trim();if(url)find({url})};
 $('paste').oninput=()=>later(()=>{const s=$('paste').value,o={};
 const map={name:'name|shop',phone:'phone|mobile',whatsapp:'whatsapp',address:'address',hours:'timings?|hours',type:'type|category',products:'products?|services?',tagline:'tagline',instagram:'insta(?:gram)?',placeId:'place ?id',menu:'menu',upi:'upi',offer:'offer'};
 for(const[k,r]of Object.entries(map)){const m=s.match(RegExp('^\\s*(?:'+r+')\\s*[:=-]\\s*(.+)$','im'));if(m)o[k]=m[1].trim()}
-const first=s.split('\\n')[0].trim();if(!o.name&&!/:|^ChIJ|^@|\\d{10}/.test(first))o.name=first;
-o.phone||=(s.match(/(\\+91[ -]?)?[6-9]\\d{9}/)||[])[0];if(o.phone&&!o.whatsapp)o.whatsapp='91'+o.phone.replace(/\\D/g,'').slice(-10);
-const ig=(o.instagram||(s.match(/\\S*instagram\\.com\\/\\S+|(?<=^|\\s)@[\\w.]+/)||[])[0]||'').replace(/^.*instagram\\.com\\/|^@/,'').split(/[/?]/)[0];o.instagram=ig&&'https://instagram.com/'+ig;
-o.placeId||=(s.match(/ChIJ[\\w-]{20,}/)||[])[0];
-const url=(s.match(/https:\\/\\/\\S*(google\\.|goo\\.gl|g\\.page)\\S*/)||[])[0];if(url)o.maps=url;
-for(const[k,r]of[['youtube','youtube\\.com|youtu\\.be'],['facebook','facebook\\.com|fb\\.com']]){const m=s.match(RegExp('https://\\\\S*(?:'+r+')\\\\S*','i'));if(m)o[k]=m[0]}
+const first=s.split('\n')[0].trim();if(!o.name&&!/:|^ChIJ|^@|\d{10}/.test(first))o.name=first;
+o.phone||=(s.match(/(\+91[ -]?)?[6-9]\d{9}/)||[])[0];if(o.phone&&!o.whatsapp)o.whatsapp='91'+o.phone.replace(/\D/g,'').slice(-10);
+const ig=(o.instagram||(s.match(/\S*instagram\.com\/\S+|(?<=^|\s)@[\w.]+/)||[])[0]||'').replace(/^.*instagram\.com\/|^@/,'').split(/[/?]/)[0];o.instagram=ig&&'https://instagram.com/'+ig;
+o.placeId||=(s.match(/ChIJ[\w-]{20,}/)||[])[0];
+const url=(s.match(/https:\/\/\S*(google\.|goo\.gl|g\.page)\S*/)||[])[0];if(url)o.maps=url;
+for(const[k,r]of[['youtube','youtube\\.com|youtu\\.be'],['facebook','facebook\\.com|fb\\.com']]){const m=s.match(RegExp('https://\\S*(?:'+r+')\\S*','i'));if(m)o[k]=m[0]}
 P=o;L={};fill();
 if(o.placeId)find({placeId:o.placeId});else if(url)find({url});else if(o.name&&o.address)find({query:o.name+', '+o.address})});
 async function api(body){const r=await fetch('/api/shop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,password:$('pass').value})}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
@@ -60,5 +60,5 @@ function share(){link=location.origin+'/r/'+$('id').value;$('copy').hidden=false
 const b=document.createElement('button');b.textContent='Download QR';b.onclick=()=>Object.assign(document.createElement('a'),{href:box.querySelector('canvas').toDataURL(),download:$('id').value+'-qr.png'}).click();$('qr').append(box,b)}
 $('save').onclick=run(async()=>{const d=data();if(!d.id||!d.name)throw Error('Link name and shop name are required');await api({action:'save',shop:d,isNew:!locked});locked=true;$('id').readOnly=true;share();$('msg').textContent='Page ready: '+link});
 $('copy').onclick=()=>navigator.clipboard.writeText(link);
-$('list').onclick=run(async()=>{const l=await api({action:'list'});$('shops').replaceChildren(...l.map(s=>{const b=document.createElement('button');b.textContent='Edit: '+s.id;b.onclick=()=>{reset();locked=true;$('id').readOnly=true;$('theme').value=s.data.theme||'general';colors();ALL.forEach(k=>{if(s.data[k])$(k).value=s.data[k]});push();share();run(async()=>{const e=await api({action:'stats',id:s.id}),n=k=>e.filter(x=>x.kind===k).length;$('stats').textContent=`Last 30 days: ${n('tap')} page opens, ${n('post')} post clicks\\n`+e.filter(x=>x.kind==='feedback').map(x=>'• '+x.msg).join('\\n');$('msg').textContent='Editing '+s.id})()};return b}));$('msg').textContent=l.length+' shops'});
+$('list').onclick=run(async()=>{const l=await api({action:'list'});$('shops').replaceChildren(...l.map(s=>{const b=document.createElement('button');b.textContent='Edit: '+s.id;b.onclick=()=>{reset();locked=true;$('id').readOnly=true;$('theme').value=s.data.theme||'general';colors();ALL.forEach(k=>{if(s.data[k])$(k).value=s.data[k]});push();share();run(async()=>{const e=await api({action:'stats',id:s.id}),n=k=>e.filter(x=>x.kind===k).length;$('stats').textContent=`Last 30 days: ${n('tap')} page opens, ${n('post')} post clicks\n`+e.filter(x=>x.kind==='feedback').map(x=>'• '+x.msg).join('\n');$('msg').textContent='Editing '+s.id})()};return b}));$('msg').textContent=l.length+' shops'});
 </script></body></html>
