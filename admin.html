@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFC Admin</title>
+<style>*{box-sizing:border-box}body{font:15px system-ui;margin:0;padding:20px;background:linear-gradient(160deg,#0F3D2E,#17573F 320px,#F1F8F3 320px);display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start}
+section{background:#fff;padding:22px;border-radius:24px;width:480px;max-width:100%;box-shadow:0 20px 50px #0003}h2{margin:0 0 6px;color:#0F3D2E;font-size:24px}h3{margin:22px 0 4px;color:#17573F;border-bottom:2px solid #D6E6DC;padding-bottom:4px;font-size:16px}
+label{display:block;margin-top:10px;font-weight:600;color:#2E4A3C;font-size:13px}input,select,textarea,button{width:100%;padding:12px;font:inherit;border:2px solid #D6E6DC;border-radius:12px;margin-top:4px;background:#F8FCF9}input:focus,textarea:focus,select:focus{outline:0;border-color:#2A9D68;background:#fff}input[type=color]{height:48px;padding:4px}
+button{background:#0F3D2E;color:#fff;border:0;font-weight:700;margin-top:12px;cursor:pointer;transition:transform .15s}button:active{transform:scale(.97)}#save{background:#FFC93C;color:#0F3D2E;position:sticky;bottom:10px;box-shadow:0 6px 16px #0004;font-size:17px}
+#msg{background:#F1F8F3;border-radius:10px;padding:10px;overflow-wrap:anywhere}#msg:empty{display:none}iframe{width:390px;max-width:100%;height:780px;border:10px solid #111;border-radius:40px;background:#fff;position:sticky;top:20px;box-shadow:0 20px 50px #0005}.c{display:flex;gap:10px}.c label{flex:1}</style></head><body>
+<section><h2>New / edit shop</h2><label>Admin password<input id="pass" type="password"></label>
+<h3>1. Quick auto-fill</h3><label>Google Maps link<input id="maps"></label><button id="new">Clear / new shop</button>
+<label>No link? Paste all details here (optional)<textarea id="paste" rows="5" placeholder="Name: Sharma Sweets&#10;Phone: 98xxxxxxxx&#10;Address: ...&#10;Type: sweets"></textarea></label>
+<h3>2. Shop details and links</h3><div id="fields"></div><h3>3. Look and colors</h3><label>Theme<select id="theme"></select></label>
+<div class="c"><label>Background<input type="color" id="bg"></label><label>Main<input type="color" id="p"></label><label>Accent<input type="color" id="a"></label></div>
+<button id="save">Submit and create page link</button><p id="msg" role="status"></p><button id="copy" hidden>Copy link</button>
+<div id="qr"></div><div id="stats" style="white-space:pre-wrap"></div><button id="list">Show all shops</button><div id="shops"></div></section>
+<iframe id="pv" src="/?preview=1" title="Preview"></iframe>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>// name, background, primary, accent, product emojis
+const THEMES={dairy:['#F1F8F3','#0F3D2E','#FFC93C','🥛🧈🧀🍦'],restaurant:['#FFF6F0','#7A1F1F','#FF9F1C','🍛🍲🥘🫓'],cafe:['#F7F1EA','#3E2723','#D7A86E','☕🥐🍰🍪'],bakery:['#FFF5F7','#8E3B5A','#FFC2D1','🎂🧁🍞🥨'],sweets:['#FFF8E7','#8A2D0B','#FFB000','🍬🍮🍩🪔'],grocery:['#F4FAEE','#2E5E1E','#F4D35E','🍎🥦🌾🧃'],salon:['#FBF3FF','#4A1D6A','#F2A6FF','💇💅💄🪞'],gym:['#F2F2F2','#17171C','#D4FF3F','🏋️💪🥤👟'],clinic:['#EFF8FF','#0B4F7A','#6FE7DD','🩺💊🦷❤️'],fashion:['#FAF7F5','#2B2024','#E8B4A0','👗👜👠🕶️'],jewellery:['#FBF8EF','#3B1F3F','#E6C15A','💍👑📿💎'],electronics:['#F0F3FF','#101B4D','#4DE1FF','📱💻🎧⌚'],auto:['#F5F6F7','#232B33','#FF5A36','🚗🏍️🔧🛞'],hotel:['#F3F7F6','#12343B','#E1B382','🏨🛎️🛏️🧳'],education:['#F4F6FF','#27348B','#FFD23F','📚🎓✏️🏆'],flowers:['#F7FBF4','#37562B','#FF8FA3','💐🌹🌻🪴'],general:['#F6F7FB','#1F2A44','#FFC93C','🛍️🎁⭐🛒']};
+</script><script>
+const $=i=>document.getElementById(i);
+const KEYS={id:'Link name (e.g. sharma-sweets)',name:'Shop name',tagline:'Tagline',type:'Business type',products:'Products / services',brand:'Brand text on bucket',emojis:'Product emojis',logo:'Logo image URL (https)',phone:'Phone',whatsapp:'WhatsApp with 91',address:'Address',hours:'Timings',instagram:'Instagram URL (optional)',youtube:'YouTube URL (optional)',facebook:'Facebook URL (optional)',website:'Website (optional)',more:'More links, one per line: Name | https://link',placeId:'Google Place ID',menu:'Menu link (optional)',upi:'UPI ID (optional)',offer:'Offer text (optional)',expiry:'Card valid till YYYY-MM-DD (optional)',reviewUrl:'Review link (if no Place ID)'};
+for(const[k,v]of Object.entries(KEYS)){const l=document.createElement('label');l.textContent=v;l.append(Object.assign(document.createElement(k==='more'?'textarea':'input'),{id:k}));$('fields').append(l)}
+Object.keys(THEMES).forEach(t=>$('theme').add(new Option(t,t)));
+const ALL=[...Object.keys(KEYS),'maps','theme','bg','p','a'];
+const data=()=>Object.fromEntries(ALL.map(k=>[k,$(k).value.trim()]));
+const push=()=>$('pv').contentWindow.postMessage(data(),location.origin);
+function colors(){const t=THEMES[$('theme').value];['bg','p','a'].forEach((k,i)=>$(k).value=t[i])}
+let P={},L={},auto={},locked=false,seq=0,timer;
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+const WORDS={dairy:'dairy|milk',restaurant:'restaurant|dhaba|food',cafe:'cafe|coffee',bakery:'baker|cake',sweets:'sweet|mithai',grocery:'grocery|kirana|supermarket',salon:'salon|beauty|parlou?r',gym:'gym|fitness',clinic:'clinic|doctor|dentist|hospital|pharma',fashion:'cloth|fashion|boutique',jewellery:'jewel',electronics:'electronic|mobile (shop|store)',auto:'car |garage|motor',hotel:'hotel|lodg|resort',education:'school|coaching|institute|classes',flowers:'florist|flower'};
+function fill(){const o={...L,...Object.fromEntries(Object.entries(P).filter(x=>x[1]))};
+for(const k in auto)if($(k).value===auto[k]&&!o[k])$(k).value='';
+auto={};for(const k of ALL)if(o[k])$(k).value=auto[k]=o[k];
+const hint=((o.type||'')+' '+(o.name||'')).toLowerCase(),t=Object.keys(WORDS).find(t=>RegExp(WORDS[t]).test(hint));
+if(t&&t!==$('theme').value){$('theme').value=t;colors()}
+if(!locked)$('id').value=slug($('name').value);push()}
+function reset(){$('id').readOnly=false;seq++;clearTimeout(timer);P={};L={};auto={};locked=false;ALL.forEach(k=>$(k).value='');$('paste').value='';$('theme').value='general';colors();$('qr').replaceChildren();$('stats').textContent='';$('copy').hidden=true;push()}
+$('new').onclick=reset;
+function find(q){const n=++seq;run(async()=>{const o=await api({action:'lookup',...q});if(n!==seq)return;L=o;fill();$('msg').textContent='Auto-filled. Please check the details.'})()}
+const later=f=>{seq++;clearTimeout(timer);timer=setTimeout(f,800)};
+$('theme').value='general';colors();$('theme').onchange=()=>{colors();push()};
+document.body.addEventListener('input',e=>{if(e.target.id!=='paste')push()});$('pv').onload=push;
+$('id').oninput=()=>{if(!locked)auto.id=null};
+$('maps').oninput=()=>later(()=>{const url=$('maps').value.trim();if(url.startsWith('https://'))find({url})});
+$('placeId').oninput=()=>later(()=>{const placeId=$('placeId').value.trim();if(placeId.length>20)find({placeId})});
+$('pass').onchange=()=>{const url=$('maps').value.trim();if(url)find({url})};
+$('paste').oninput=()=>later(()=>{const s=$('paste').value,o={};
+const map={name:'name|shop',phone:'phone|mobile',whatsapp:'whatsapp',address:'address',hours:'timings?|hours',type:'type|category',products:'products?|services?',tagline:'tagline',instagram:'insta(?:gram)?',placeId:'place ?id',menu:'menu',upi:'upi',offer:'offer'};
+for(const[k,r]of Object.entries(map)){const m=s.match(RegExp('^\\s*(?:'+r+')\\s*[:=-]\\s*(.+)$','im'));if(m)o[k]=m[1].trim()}
+const first=s.split('\\n')[0].trim();if(!o.name&&!/:|^ChIJ|^@|\\d{10}/.test(first))o.name=first;
+o.phone||=(s.match(/(\\+91[ -]?)?[6-9]\\d{9}/)||[])[0];if(o.phone&&!o.whatsapp)o.whatsapp='91'+o.phone.replace(/\\D/g,'').slice(-10);
+const ig=(o.instagram||(s.match(/\\S*instagram\\.com\\/\\S+|(?<=^|\\s)@[\\w.]+/)||[])[0]||'').replace(/^.*instagram\\.com\\/|^@/,'').split(/[/?]/)[0];o.instagram=ig&&'https://instagram.com/'+ig;
+o.placeId||=(s.match(/ChIJ[\\w-]{20,}/)||[])[0];
+const url=(s.match(/https:\\/\\/\\S*(google\\.|goo\\.gl|g\\.page)\\S*/)||[])[0];if(url)o.maps=url;
+for(const[k,r]of[['youtube','youtube\\.com|youtu\\.be'],['facebook','facebook\\.com|fb\\.com']]){const m=s.match(RegExp('https://\\\\S*(?:'+r+')\\\\S*','i'));if(m)o[k]=m[0]}
+P=o;L={};fill();
+if(o.placeId)find({placeId:o.placeId});else if(url)find({url});else if(o.name&&o.address)find({query:o.name+', '+o.address})});
+async function api(body){const r=await fetch('/api/shop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,password:$('pass').value})}),j=await r.json();if(!r.ok)throw Error(j.error);return j}
+const run=f=>async()=>{$('msg').textContent='Working…';try{await f()}catch(e){$('msg').textContent=e.message}};
+let link='';
+function share(){link=location.origin+'/r/'+$('id').value;$('copy').hidden=false;$('qr').replaceChildren();const box=document.createElement('div');new QRCode(box,{text:link,width:220,height:220});
+const b=document.createElement('button');b.textContent='Download QR';b.onclick=()=>Object.assign(document.createElement('a'),{href:box.querySelector('canvas').toDataURL(),download:$('id').value+'-qr.png'}).click();$('qr').append(box,b)}
+$('save').onclick=run(async()=>{const d=data();if(!d.id||!d.name)throw Error('Link name and shop name are required');await api({action:'save',shop:d,isNew:!locked});locked=true;$('id').readOnly=true;share();$('msg').textContent='Page ready: '+link});
+$('copy').onclick=()=>navigator.clipboard.writeText(link);
+$('list').onclick=run(async()=>{const l=await api({action:'list'});$('shops').replaceChildren(...l.map(s=>{const b=document.createElement('button');b.textContent='Edit: '+s.id;b.onclick=()=>{reset();locked=true;$('id').readOnly=true;$('theme').value=s.data.theme||'general';colors();ALL.forEach(k=>{if(s.data[k])$(k).value=s.data[k]});push();share();run(async()=>{const e=await api({action:'stats',id:s.id}),n=k=>e.filter(x=>x.kind===k).length;$('stats').textContent=`Last 30 days: ${n('tap')} page opens, ${n('post')} post clicks\\n`+e.filter(x=>x.kind==='feedback').map(x=>'• '+x.msg).join('\\n');$('msg').textContent='Editing '+s.id})()};return b}));$('msg').textContent=l.length+' shops'});
+</script></body></html>
