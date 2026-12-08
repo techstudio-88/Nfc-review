@@ -115,20 +115,20 @@ function applyDetected(o){
 function detectClientDetails(raw){
  const text=String(raw||'').trim(), lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean), out={};
  const aliases={
- name:['business name','shop name','company name','hotel name','restaurant name','brand name','name'],
- address:['business address','shop address','full address','address','location'],
- phone:['mobile number','contact number','phone number','telephone','phone','mobile','contact'],
- whatsapp:['whatsapp number','whatsapp','wa number'],
- type:['business category','category','business type','type'],
- hours:['opening hours','working hours','timing','timings','hours','open time'],
+ name:['business name','shop name','company name','hotel name','restaurant name','brand name','name','dukaan ka naam','shop ka naam','naam','दुकान का नाम','व्यवसाय का नाम','नाम'],
+ address:['business address','shop address','full address','address','location','pata','dukaan ka pata','पता','दुकान का पता'],
+ phone:['mobile number','contact number','phone number','telephone','phone','mobile','contact','mobile no','phone no','फोन','मोबाइल','संपर्क'],
+ whatsapp:['whatsapp number','whatsapp','wa number','व्हाट्सएप','व्हाट्सएप नंबर'],
+ type:['business category','category','business type','type','श्रेणी','कैटेगरी'],
+ hours:['opening hours','working hours','timing','timings','hours','open time','samay','समय','खुलने का समय'],
  products:['products and services','products/services','services','products','menu'],
- tagline:['tagline','slogan','short description'],website:['website','web'],instagram:['instagram','insta'],
- facebook:['facebook','fb'],youtube:['youtube'],upi:['upi id','upi'],
+ tagline:['tagline','slogan','short description'],website:['website','web','वेबसाइट'],instagram:['instagram','insta','इंस्टाग्राम'],
+ facebook:['facebook','fb','फेसबुक'],youtube:['youtube','यूट्यूब'],upi:['upi id','upi','यूपीआई'],
  reviewUrl:['google review link','review link','review url']
  };
  for(const line of lines){
   const pos=line.search(/[:=]/);if(pos<1)continue;
-  const key=line.slice(0,pos).trim().toLowerCase().replace(/[^a-z ]/g,'').trim();
+  const key=line.slice(0,pos).trim().toLowerCase().replace(/[^\\p{L} ]/gu,'').trim();
   const value=line.slice(pos+1).trim();if(!value)continue;
   for(const [field,names] of Object.entries(aliases)){if(names.includes(key)&&!out[field]){out[field]=value;break}}
  }
@@ -150,7 +150,7 @@ function detectClientDetails(raw){
  if(!out.upi){const m=text.match(/\b[A-Za-z0-9._-]{2,}@[A-Za-z]{2,}\b/);if(m)out.upi=m[0]}
  return out;
 }
-$('autofill').onclick=()=>{const raw=$('clientText').value.trim();if(!raw){message('importMsg','Paste the client’s details first.',true);return}const found=detectClientDetails(raw),count=Object.keys(found).length;if(!count){message('importMsg','Could not identify enough details. Try labels such as Name:, Phone:, Address: and Instagram:.',true);return}applyDetected(found);message('importMsg',count+' field(s) detected and filled. Review the form before saving.')};
+$('autofill').onclick=()=>{const raw=$('clientText').value.trim();if(!raw){message('importMsg','Paste the client’s details first.',true);return}const found=detectClientDetails(raw),count=Object.keys(found).length;if(!count){message('importMsg','Could not identify enough details. Try labels such as Name:, Phone:, Address: and Instagram:.',true);return}applyDetected(found);message('importMsg',count+' field(s) detected and filled. Review the form before saving.')};\n$('clientText').addEventListener('paste',()=>setTimeout(()=>$('autofill').click(),80));
 $('clearPaste').onclick=()=>{$('clientText').value='';message('importMsg','Paste box cleared.')};
 function reset(){locked=false;currentId='';currentLink='';for(const k of fields)if($(k))$(k).value='';$('clientText').value='';$('result').classList.remove('show');$('copy').hidden=true;setTheme('general');message('saveMsg','');message('importMsg','');preview();window.scrollTo({top:0,behavior:'smooth'})}
 $('newShop').onclick=reset;
