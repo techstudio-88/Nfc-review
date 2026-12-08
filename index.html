@@ -250,22 +250,12 @@
     <p class="sub">Choose the rating that reflects your real experience.</p>
 
     <div class="stage" id="stage">
-      <div class="bucket" id="bucket"></div>
-      <svg class="glass" viewBox="0 0 128 160" aria-hidden="true">
-        <defs>
-          <clipPath id="gc"><path d="M18 10H110L101 136Q100 144 92 144H36Q28 144 27 136Z"/></clipPath>
-        </defs>
-        <path d="M18 10H110L101 136Q100 144 92 144H36Q28 144 27 136Z" fill="rgba(255,255,255,.07)"/>
-        <g clip-path="url(#gc)">
-          <g class="milk" id="milk">
-            <g class="wv2"><path transform="translate(-6,3)" d="M0 4Q15 -3 30 4T60 4T90 4T120 4T150 4T180 4T210 4T240 4V170H0Z" fill="#DDEFE4"/></g>
-            <g class="wv1"><path transform="translate(-14,0)" d="M0 4Q15 -3 30 4T60 4T90 4T120 4T150 4T180 4T210 4T240 4V170H0Z" fill="#FFFFFF"/></g>
-          </g>
-        </g>
-        <path d="M18 10H110L101 136Q100 144 92 144H36Q28 144 27 136Z" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M26 22L31 120" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <div class="basket" id="basket"></div>
+      <div class="review-visual">
+        <div class="orbit-ring"></div>
+        <div class="review-center">★</div>
+        <div class="review-chips" id="reviewChips"></div>
+        <div class="visual-caption">YOUR EXPERIENCE MATTERS</div>
+      </div>
 
       <div class="stars" role="radiogroup" aria-label="Star rating">
         <button class="star" data-v="1" role="radio" aria-checked="false" aria-label="1 star"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18.1 5.6 21.6 7 14.5 1.7 9.5l7.2-.9z"/></svg></button>
@@ -372,7 +362,7 @@ function setRating(v){
   const lb = $('label');
   lb.textContent = labels[v];
   lb.classList.remove('swap'); void lb.offsetWidth; lb.classList.add('swap');
-  $('milk').style.transform = `translateY(${144 - 24*v}px)`;
+  const center=$('stage').querySelector('.review-center'); if(center) center.style.transform='rotate(-7deg) scale('+(1+v*.035)+')';
   if(v === 5) setTimeout(burst, 350);
   genBtn.disabled = false;
   result.classList.remove('show');
@@ -455,7 +445,7 @@ let CFG=DEMO;
 function log(kind,msg){return ID&&!PREVIEW?fetch('/api/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ID,kind,msg})}).catch(()=>{}):Promise.resolve()}
 const safe=u=>/^(https:|tel:|upi:)/.test(u||'');
 function apply(c){
-  CFG={...c,name:c.name||'Your Shop'}; const t=THEMES[c.theme]||THEMES.dairy, st=document.documentElement.style;
+  CFG={...c,name:c.name||'Your Shop'}; const t=THEMES[c.theme]||THEMES.general, st=document.documentElement.style;
   const p=c.p||t[1], a=c.a||t[2], green=p.toUpperCase()==='#0F3D2E';
   const V={'--pasture':p,'--pasture-2':green?'#17573F':`color-mix(in srgb,${p} 82%,white)`,'--leaf':green?'#2A9D68':`color-mix(in srgb,${p} 65%,white)`,'--butter':a,'--butter-d':`color-mix(in srgb,${a} 82%,black)`,'--mint':c.bg||t[0]};
   for(const k in V) st.setProperty(k,V[k]);
@@ -467,10 +457,8 @@ function apply(c){
   const icons=['✦','✓','♡','★'];
   $('items').replaceChildren(...items.map((x,i)=>{const li=document.createElement('li'),sp=document.createElement('span');sp.textContent=icons[i%4];li.append(sp,document.createTextNode(x));return li}));
   if(safe(c.logo)){const l=document.querySelector('.logo');if(l.tagName!=='IMG'){const i=document.createElement('img');i.className='logo';l.replaceWith(i)}document.querySelector('.logo').src=c.logo}
-  const em=[...new Intl.Segmenter().segment(c.emojis||t[3])].map(x=>x.segment).filter(x=>x.trim()).slice(0,4), pos=['2%','17%','68%','83%'];
-  $('bucket').replaceChildren(...em.map((e,i)=>{const b=document.createElement('b');b.style.cssText=`left:${pos[i]};top:${i%3?4:30}px;animation-delay:${-i*.6}s`;b.append(e,Object.assign(document.createElement('small'),{textContent:c.brand||CFG.name}));return b}));
-  $('spin').replaceChildren(...em.map((e,i)=>Object.assign(document.createElement('span'),{textContent:e,style:`left:${[45,88,45,2][i]}%;top:${[0,44,86,44][i]}%`})));
-  $('basket').textContent=c.brand||CFG.name;
+  const em=[...new Intl.Segmenter().segment(c.emojis||t[3])].map(x=>x.segment).filter(x=>x.trim()).slice(0,4);
+  $('reviewChips').replaceChildren(...em.map(e=>Object.assign(document.createElement('span'),{textContent:e})));
   GOOGLE_REVIEW_URL=c.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(c.placeId):safe(c.reviewUrl)?c.reviewUrl:safe(c.maps)?c.maps:'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name);
   $('again2').href=GOOGLE_REVIEW_URL; $('googleDirect').href=GOOGLE_REVIEW_URL;
   ['igTop','igBottom'].forEach(id=>{const x=$(id);x.hidden=!safe(c.instagram);x.style.display=x.hidden?'none':'';if(!x.hidden)x.href=c.instagram});
