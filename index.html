@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mulik Bandhu | Rate us</title>
+<title>Your Business | Share your experience</title>
 <meta name="theme-color" content="#0F3D2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,7 +213,7 @@
   #links .btn{margin-top:10px}#info{margin-top:8px;overflow-wrap:anywhere}
   .over{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--pasture-2),var(--pasture) 75%)}
   .over h2{font:800 2rem 'Baloo 2';animation:bob2 1s ease-in-out infinite alternate}@keyframes bob2{to{transform:scale(1.08)}}
-  #splash{animation:gone 5s forwards}@keyframes gone{88%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.25);visibility:hidden}}
+  #splash{animation:gone 1.6s forwards}@keyframes gone{70%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.04);visibility:hidden}}
   .orb{position:relative;width:260px;height:260px;display:grid;place-items:center}
   .orb i{position:absolute;inset:60px;border:3px solid var(--butter);border-radius:50%;animation:wave 1.5s ease-out infinite}@keyframes wave{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
   .nfc{width:150px;height:96px;border-radius:16px;background:linear-gradient(135deg,#fff,var(--butter));color:var(--pasture);display:grid;place-items:center;font:800 1.1rem 'Baloo 2';box-shadow:0 20px 40px #0007;animation:flip 2.5s cubic-bezier(.6,0,.3,1) 2;position:relative;z-index:2}
@@ -226,7 +226,7 @@
 </head>
 <body>
 
-<div class="over" id="splash"><div class="orb"><i></i><i style="animation-delay:.5s"></i><i style="animation-delay:1s"></i><div class="spin" id="spin"></div><div class="nfc">📶 TAP</div></div><h2 id="splashName">Mulik Bandhu</h2><p>Card tapped! Getting things ready…</p><div class="load"><u></u></div></div>
+<div class="over" id="splash"><div class="orb"><i></i><i style="animation-delay:.5s"></i><i style="animation-delay:1s"></i><div class="spin" id="spin"></div><div class="nfc">📶 TAP</div></div><h2 id="splashName">Your Business</h2><p>Card tapped! Getting things ready…</p><div class="load"><u></u></div></div>
 <div class="over" id="thanks"><div class="big">💖</div><h2>Thank you!</h2><p>Your review is copied. Paste it on Google and post.</p><a class="btn cta" id="again2" target="_blank" rel="noopener">Open Google again</a><button class="btn insta" id="close">Back to page</button></div>
 <header class="hero" id="hero">
   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
@@ -234,8 +234,8 @@
     <path d="M22 42a10 10 0 0 0 8 9" stroke="#2A9D68" stroke-width="4" stroke-linecap="round" fill="none"/>
     <circle cx="40" cy="34" r="3" fill="#FFC93C"/>
   </svg>
-  <div class="brand">Mulik Bandhu</div>
-  <div class="tag">Pure and fresh dairy, straight to your home</div>
+  <div class="brand">Your Business</div>
+  <div class="tag">Your experience matters. Share it with us.</div>
 
   <div class="waves" aria-hidden="true">
     <svg class="w2" viewBox="0 0 800 46" preserveAspectRatio="none"><path d="M0 22 Q100 2 200 22 T400 22 T600 22 T800 22 V46 H0Z" style="fill:var(--mint)"/></svg>
@@ -247,7 +247,7 @@
 
   <section class="card main" aria-labelledby="q">
     <h1 id="q">How was your experience?</h1>
-    <p class="sub">A draft is ready. Change anything you like</p>
+    <p class="sub">Choose the rating that reflects your real experience.</p>
 
     <div class="stage" id="stage">
       <div class="bucket" id="bucket"></div>
@@ -274,7 +274,8 @@
         <button class="star" data-v="4" role="radio" aria-checked="false" aria-label="4 star"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18.1 5.6 21.6 7 14.5 1.7 9.5l7.2-.9z"/></svg></button>
         <button class="star" data-v="5" role="radio" aria-checked="false" aria-label="5 star"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18.1 5.6 21.6 7 14.5 1.7 9.5l7.2-.9z"/></svg></button>
       </div>
-      <div id="label" aria-live="polite">Tap a star</div>
+      <div id="label" aria-live="polite">Choose your rating</div>
+      <label class="hint" for="details">What stood out? (optional)</label><textarea id="details" rows="2" placeholder="Tell us what you liked or what could be better…"></textarea>
     </div>
 
     <button class="btn cta" id="genBtn" disabled>Write my review</button>
@@ -284,20 +285,20 @@
     <div id="result">
       <h2>Your review draft</h2>
       <textarea id="reviewText" aria-label="Your review"></textarea>
-      <p class="hint">Edit it to match your visit. On Google: pick stars, paste, post.</p>
+      <p class="hint">Edit this draft so it accurately reflects your own experience.</p>
       <button class="btn go" id="postBtn">Copy and post on Google</button>
-      <a class="btn insta" id="igTop" href="https://www.instagram.com/mulik_bandhu" target="_blank" rel="noopener">📸 Check out our Instagram</a>
+      <a class="btn insta" id="igTop" hidden target="_blank" rel="noopener">📸 Follow us</a>
       <button class="btn ghost" id="micBtn">🎤 Speak your review</button>
       <button class="btn ghost" id="againBtn">Another draft</button>
     </div>
   </section>
 
   <section class="card about" aria-labelledby="ab">
-    <h2 id="ab">About Mulik Bandhu</h2>
-    <p id="aboutText">We bring fresh, pure dairy to you. Your honest review helps us improve.</p>
-    <ul class="items" id="items"><li><span>🥛</span>Fresh milk</li><li><span>🍶</span>Curd</li><li><span>🧀</span>Paneer</li><li><span>🧈</span>Ghee</li></ul><p id="info"></p><div id="links"></div><button class="btn ghost" id="fb">Private feedback to owner</button>
-    <a class="btn insta" href="https://www.instagram.com/mulik_bandhu" target="_blank" rel="noopener">Follow on Instagram</a>
-    <a class="btn ghost" href="https://search.google.com/local/writereview?placeid=ChIJ27Y9T6X3xDsRcHvmU1BBzRI" target="_blank" rel="noopener">Write directly on Google</a>
+    <h2 id="ab">About this business</h2>
+    <p id="aboutText">Thanks for supporting a local business. Your honest feedback helps us improve.</p>
+    <ul class="items" id="items"><li><span>⭐</span>Honest feedback</li><li><span>🤝</span>Friendly team</li><li><span>💬</span>Customer care</li><li><span>✨</span>Always improving</li></ul><p id="info"></p><div id="links"></div><button class="btn ghost" id="fb">Private feedback to owner</button>
+    <a class="btn insta" id="igBottom" hidden target="_blank" rel="noopener">Follow on Instagram</a>
+    <a class="btn ghost" id="googleDirect" target="_blank" rel="noopener">Open Google business page</a>
   </section>
 
   <footer>Thank you! Your time matters to us.</footer>
@@ -312,7 +313,7 @@ let GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChI
 const labels = {1:'Not good',2:'Could be better',3:'It was okay',4:'Good',5:'Excellent!'};
 
 /* सर्वर (/api/review) न चले तो ये बैकअप रिव्यू दिखेंगे */
-const fallback = {1:['{n} ka experience achha nahi raha. Umeed hai aage sudhar hoga.'],2:['{n} se utni khushi nahi hui, service pe dhyan dena chahiye.'],3:['{n} theek-thaak laga. Kuch cheezein achhi thi, kuch behtar ho sakti hain.'],4:['{n} achha laga, quality sahi hai. Thoda aur improve ho to best.'],5:['{n} ka experience bahut badhiya raha. Quality achhi hai aur behaviour bhi friendly.','Maza aa gaya, {n} pe sab badhiya mila. Dobara zaroor aaunga.']};
+const fallback = {1:['My experience at {n} could have been better.'],2:['There is room for improvement at {n}.'],3:['My experience at {n} was okay overall.'],4:['I had a good experience at {n}.'],5:['I had a very good experience at {n}. I would be happy to visit again.']};
 
 const $ = id => document.getElementById(id);
 const stars = [...document.querySelectorAll('.star')];
@@ -384,7 +385,7 @@ async function fetchReview(){
     const r = await fetch('/api/review', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({stars: rating, id: ID})
+      body: JSON.stringify({stars: rating, id: ID, details: $('details').value.trim().slice(0,500)})
     });
     if(!r.ok) throw new Error(r.status);
     const d = await r.json();
@@ -430,26 +431,26 @@ genBtn.addEventListener('click', generate);
 againBtn.addEventListener('click', generate);
 
 /* कॉपी + Google पेज खोलना (क्लिक के भीतर ही, ताकि मोबाइल ब्लॉक न करे) */
-$('postBtn').addEventListener('click', ()=>{
-  if(reviewText.readOnly && reviewText._full){
-    clearTimeout(typer); reviewText.value = reviewText._full; reviewText.readOnly = false;
-  }
-  const text = reviewText.value.trim();
-  if(!text){ toast('Write a review first'); return; }
-  try{ if(navigator.clipboard) navigator.clipboard.writeText(text); }catch(e){}
+$('postBtn').addEventListener('click', async ()=>{
+  if(reviewText.readOnly && reviewText._full){clearTimeout(typer);reviewText.value=reviewText._full;reviewText.readOnly=false;}
+  const text=reviewText.value.trim(); if(!text){toast('Write your review first');return;}
+  const tab=window.open('about:blank','_blank');
+  const go=()=>{if(tab){tab.opener=null;tab.location.href=GOOGLE_REVIEW_URL;}else window.location.href=GOOGLE_REVIEW_URL;};
   try{
-    reviewText.focus(); reviewText.select(); reviewText.setSelectionRange(0, text.length+1);
-    document.execCommand('copy'); reviewText.blur();
-  }catch(e){}
-  toast('Copied! Paste it on Google and pick your stars');
-  window.open(GOOGLE_REVIEW_URL, '_blank', 'noopener');
-  log('post'); const t=$('thanks'); t.style.display='flex';
-  for(let i=0;i<45;i++){const f=document.createElement('span');f.className='fx';f.textContent=['🎉','⭐','✨','💛','🎊'][i%5];f.style.cssText=`left:${Math.random()*95}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*2}s`;t.appendChild(f)}
+    if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+    else {reviewText.focus();reviewText.select();document.execCommand('copy');reviewText.blur();}
+    toast('Copied! Google is opening — paste, check, and post.');
+  }catch(e){
+    reviewText.focus();reviewText.select();document.execCommand('copy');reviewText.blur();
+    toast('Review selected — copy it, then paste on Google.');
+  }
+  go(); log('post'); const t=$('thanks');t.style.display='flex';
+  for(let i=0;i<30;i++){const f=document.createElement('span');f.className='fx';f.textContent=['✨','⭐','🎉'][i%3];f.style.cssText='left:'+(Math.random()*95)+'%;animation-duration:'+(2+Math.random()*3)+'s;animation-delay:'+(Math.random()*2)+'s';t.appendChild(f);}
 });
 
 const Q=new URLSearchParams(location.search), PREVIEW=Q.has('preview');
 const ID=location.pathname.startsWith('/r/')?location.pathname.split('/')[2]:Q.get('id');
-const DEMO={name:'Mulik Bandhu',theme:'dairy',emojis:'🥛🧈🧀🍦',instagram:'https://www.instagram.com/mulik_bandhu',placeId:'ChIJ27Y9T6X3xDsRcHvmU1BBzRI'};
+const DEMO={name:'Your Business',tagline:'Your experience matters. Share it with us.',theme:'general',emojis:'🛍️⭐🎁🛒'};
 let CFG=DEMO;
 function log(kind,msg){return ID&&!PREVIEW?fetch('/api/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ID,kind,msg})}).catch(()=>{}):Promise.resolve()}
 const safe=u=>/^(https:|tel:|upi:)/.test(u||'');
@@ -459,22 +460,25 @@ function apply(c){
   const V={'--pasture':p,'--pasture-2':green?'#17573F':`color-mix(in srgb,${p} 82%,white)`,'--leaf':green?'#2A9D68':`color-mix(in srgb,${p} 65%,white)`,'--butter':a,'--butter-d':`color-mix(in srgb,${a} 82%,black)`,'--mint':c.bg||t[0]};
   for(const k in V) st.setProperty(k,V[k]);
   document.querySelector('.brand').textContent=$('splashName').textContent=CFG.name; document.title=CFG.name+' | Rate us';
-  if(c!==DEMO){document.querySelector('.tag').textContent=c.tagline||'We would love to hear from you';
-    $('ab').textContent='About '+CFG.name; $('aboutText').textContent='Your honest review helps us improve and helps others choose.';
-    $('items').replaceChildren(...(c.products||'').split(',').filter(x=>x.trim()).map(x=>Object.assign(document.createElement('li'),{textContent:x.trim()})))}
+  document.querySelector('.tag').textContent=c.tagline||'Your experience matters. Share it with us.';
+  $('ab').textContent='About '+CFG.name; $('aboutText').textContent=c.offer||'Your honest feedback helps this business improve and helps other customers make informed choices.';
+  const products=(c.products||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const items=products.length?products.slice(0,4):['Honest feedback','Friendly service','Customer care','Quality experience'];
+  const icons=['✦','✓','♡','★'];
+  $('items').replaceChildren(...items.map((x,i)=>{const li=document.createElement('li'),sp=document.createElement('span');sp.textContent=icons[i%4];li.append(sp,document.createTextNode(x));return li}));
   if(safe(c.logo)){const l=document.querySelector('.logo');if(l.tagName!=='IMG'){const i=document.createElement('img');i.className='logo';l.replaceWith(i)}document.querySelector('.logo').src=c.logo}
   const em=[...new Intl.Segmenter().segment(c.emojis||t[3])].map(x=>x.segment).filter(x=>x.trim()).slice(0,4), pos=['2%','17%','68%','83%'];
   $('bucket').replaceChildren(...em.map((e,i)=>{const b=document.createElement('b');b.style.cssText=`left:${pos[i]};top:${i%3?4:30}px;animation-delay:${-i*.6}s`;b.append(e,Object.assign(document.createElement('small'),{textContent:c.brand||CFG.name}));return b}));
   $('spin').replaceChildren(...em.map((e,i)=>Object.assign(document.createElement('span'),{textContent:e,style:`left:${[45,88,45,2][i]}%;top:${[0,44,86,44][i]}%`})));
   $('basket').textContent=c.brand||CFG.name;
   GOOGLE_REVIEW_URL=c.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(c.placeId):safe(c.reviewUrl)?c.reviewUrl:safe(c.maps)?c.maps:'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name);
-  $('again2').href=GOOGLE_REVIEW_URL; document.querySelector('.about a.ghost').href=GOOGLE_REVIEW_URL;
-  document.querySelectorAll('.insta[href]').forEach(x=>{x.hidden=!safe(c.instagram);x.style.display=x.hidden?'none':'';if(!x.hidden)x.href=c.instagram});
+  $('again2').href=GOOGLE_REVIEW_URL; $('googleDirect').href=GOOGLE_REVIEW_URL;
+  ['igTop','igBottom'].forEach(id=>{const x=$(id);x.hidden=!safe(c.instagram);x.style.display=x.hidden?'none':'';if(!x.hidden)x.href=c.instagram});
   $('info').textContent=[c.offer&&'🎁 '+c.offer,c.address,c.hours].filter(Boolean).join(' | ');
   const L=[['📞 Call',c.phone&&'tel:'+c.phone],['💬 WhatsApp',c.whatsapp&&'https://wa.me/'+c.whatsapp.replace(/\D/g,'')],['📍 Map',c.maps],['▶️ YouTube',c.youtube],['👍 Facebook',c.facebook],['🌐 Website',c.website],['📋 Menu',c.menu],['💸 Pay by UPI',c.upi&&'upi://pay?pa='+encodeURIComponent(c.upi)],...(c.more||'').split('\n').map(l=>l.split('|').map(x=>x.trim()))];
   $('links').replaceChildren(...L.filter(x=>safe(x[1])).map(x=>Object.assign(document.createElement('a'),{className:'btn ghost',textContent:x[0],href:x[1],target:'_blank',rel:'noopener'})));
 }
-function start(c){apply(c);setRating(5);generate();log('tap')}
+function start(c){apply(c);log('tap')}
 $('close').onclick=()=>{$('thanks').style.display='none';document.querySelectorAll('.fx').forEach(f=>f.remove())};
 $('fb').onclick=()=>{const m=prompt('Your private message to the owner');if(m)log('feedback',m).then(()=>toast(ID?'Sent. Thank you!':'Demo page: not sent'))};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let mic;
