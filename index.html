@@ -444,11 +444,11 @@ let CFG=DEMO;
 function log(kind,msg){return ID&&!PREVIEW?fetch('/api/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:ID,kind,msg})}).catch(()=>{}):Promise.resolve()}
 const safe=u=>/^(https:|tel:|upi:)/.test(u||'');
 function apply(c){
-  CFG={...c,name:c.name||'Your Shop'}; const t=THEMES[c.theme]||THEMES.general, st=document.documentElement.style;
+  const rawName=String(c.name||c.displayName||c.shopName||'').trim(),address=String(c.address||'').trim(); const invalidName=!rawName||rawName===address||(/,/.test(rawName)&&/\\d/.test(rawName))||/^\\d{1,5}\\s+\\S+/.test(rawName); CFG={...c,name:invalidName?'Welcome':rawName}; const t=THEMES[c.theme]||THEMES.general, st=document.documentElement.style;
   const p=c.p||t[1], a=c.a||t[2], green=p.toUpperCase()==='#0F3D2E';
   const V={'--pasture':p,'--pasture-2':green?'#17573F':`color-mix(in srgb,${p} 82%,white)`,'--leaf':green?'#2A9D68':`color-mix(in srgb,${p} 65%,white)`,'--butter':a,'--butter-d':`color-mix(in srgb,${a} 82%,black)`,'--mint':c.bg||t[0]};
   for(const k in V) st.setProperty(k,V[k]);
-  document.querySelector('.brand').textContent=$('splashName').textContent=CFG.name; document.title=CFG.name+' | Rate us';
+  document.querySelector('.brand').textContent=CFG.name; $('splashName').textContent=CFG.name==='Welcome'?'Thanks for visiting':'Welcome to '+CFG.name; document.title=CFG.name+' | Rate us';
   document.querySelector('.tag').textContent=c.tagline||'Your experience matters. Share it with us.';
   $('ab').textContent='About '+CFG.name; $('aboutText').textContent=c.offer||'Your honest feedback helps this business improve and helps other customers make informed choices.';
   const products=(c.products||'').split(',').map(x=>x.trim()).filter(Boolean);
