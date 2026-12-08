@@ -17,7 +17,7 @@ module.exports=async(req,res)=>{
   if(b.action==='list')return res.json(await db('?select=id,data&order=id'));
   const id=String(b.shop?.id||'').toLowerCase(),name=String(b.shop?.name||'').trim(),address=String(b.shop?.address||'').trim();
   if(!/^[a-z0-9-]{2,60}$/.test(id))return res.status(400).json({error:'Page link name must use 2–60 letters, numbers or hyphens.'});
-  if(!name||name===address||(/,/.test(name)&&/\\d/.test(name)))return res.status(400).json({error:'Enter the real business name, not its address.'});
+  if(!name||name===address||(/,/.test(name)&&/\d/.test(name)))return res.status(400).json({error:'Enter the real business name, not its address.'});
   if(b.isNew&&(await db('?id=eq.'+id)).length)return res.status(409).json({error:'This page link is already used. Choose another name.'});
   await db('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id,data:b.shop})});
   return res.json({ok:true});
