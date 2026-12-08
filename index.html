@@ -423,8 +423,10 @@ againBtn.addEventListener('click', generate);
 $('postBtn').addEventListener('click', async ()=>{
   if(reviewText.readOnly && reviewText._full){clearTimeout(typer);reviewText.value=reviewText._full;reviewText.readOnly=false;}
   const text=reviewText.value.trim(); if(!text){toast('Write your review first');return;}
-  const tab=window.open('about:blank','_blank');
-  const go=()=>{if(tab){tab.opener=null;tab.location.href=GOOGLE_REVIEW_URL;}else window.location.href=GOOGLE_REVIEW_URL;};
+  // Open the real URL in the click handler; never create an about:blank tab.
+  const tab=window.open(GOOGLE_REVIEW_URL,'_blank');
+  if(tab){try{tab.opener=null;}catch(e){}}
+  else { window.location.assign(GOOGLE_REVIEW_URL); }
   try{
     if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
     else {reviewText.focus();reviewText.select();document.execCommand('copy');reviewText.blur();}
@@ -433,7 +435,7 @@ $('postBtn').addEventListener('click', async ()=>{
     reviewText.focus();reviewText.select();document.execCommand('copy');reviewText.blur();
     toast('Review selected — copy it, then paste on Google.');
   }
-  go(); log('post'); const t=$('thanks');t.style.display='flex';
+  log('post'); const t=$('thanks');t.style.display='flex';
   for(let i=0;i<30;i++){const f=document.createElement('span');f.className='fx';f.textContent=['✨','⭐','🎉'][i%3];f.style.cssText='left:'+(Math.random()*95)+'%;animation-duration:'+(2+Math.random()*3)+'s;animation-delay:'+(Math.random()*2)+'s';t.appendChild(f);}
 });
 
@@ -458,7 +460,7 @@ function apply(c){
   if(safe(c.logo)){const l=document.querySelector('.logo');if(l.tagName!=='IMG'){const i=document.createElement('img');i.className='logo';l.replaceWith(i)}document.querySelector('.logo').src=c.logo}
   const em=[...new Intl.Segmenter().segment(c.emojis||t[3])].map(x=>x.segment).filter(x=>x.trim()).slice(0,4);
   $('reviewChips').replaceChildren(...em.map(e=>Object.assign(document.createElement('span'),{textContent:e})));
-  GOOGLE_REVIEW_URL=c.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(c.placeId):safe(c.reviewUrl)?c.reviewUrl:safe(c.maps)?c.maps:'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name);
+  GOOGLE_REVIEW_URL=safe(c.reviewUrl)?c.reviewUrl:c.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(c.placeId):safe(c.maps)?c.maps:'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name);
   $('again2').href=GOOGLE_REVIEW_URL; $('googleDirect').href=GOOGLE_REVIEW_URL;
   ['igTop','igBottom'].forEach(id=>{const x=$(id);x.hidden=!safe(c.instagram);x.style.display=x.hidden?'none':'';if(!x.hidden)x.href=c.instagram});
   $('info').textContent=[c.offer&&'🎁 '+c.offer,c.address,c.hours].filter(Boolean).join(' | ');
