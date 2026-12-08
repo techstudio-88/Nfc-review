@@ -1,30 +1,33 @@
 const db=require('./_db');
-const MASK=['id','displayName','formattedAddress','nationalPhoneNumber','primaryTypeDisplayName','regularOpeningHours','websiteUri','googleMapsUri'];
-async function insta(site){try{if(!site)return'';if(/instagram\.com/.test(site))return site.replace(/^http:/,'https:');
- const u=new URL(site);if(!/[a-z]\.[a-z]{2,}$/i.test(u.hostname)||/\.(local|internal)$/.test(u.hostname))return'';
- const h=await(await fetch(u,{redirect:'follow',signal:AbortSignal.timeout(4000)})).text();
- const m=h.match(/instagram\.com\/(?!p\/|reel|explore)([A-Za-z0-9_.]{2,30})/);return m?'https://instagram.com/'+m[1]:''}catch{return''}}
-async function lookup({url,placeId,query}){let q=query||'',at;const key=process.env.GOOGLE_PLACES_KEY;
- if(url&&!placeId){let u=new URL(url);const ok=h=>/(^|\.)(google\.com|google\.co\.in|goo\.gl|g\.page)$/.test(h);
-  for(let i=0;i<4&&ok(u.hostname);i++){const n=(await fetch(u,{redirect:'manual'})).headers.get('location');if(!n)break;u=new URL(n,u)}
-  if(!ok(u.hostname))throw Error('Not a Google Maps link');
-  placeId=u.searchParams.get('placeid')||u.searchParams.get('query_place_id');
-  q=decodeURIComponent((u.pathname.match(/\/place\/([^/]+)/)||[])[1]||u.searchParams.get('q')||'').replace(/\+/g,' ');
-  at=u.href.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/)}
- if(!key){if(!q)throw Error('Add GOOGLE_PLACES_KEY for auto-fill');return{name:q,maps:url}}
- let p;const H={'Content-Type':'application/json','X-Goog-Api-Key':key};
- if(placeId)p=await(await fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(placeId),{headers:{...H,'X-Goog-FieldMask':MASK.join()}})).json();
- else if(q)p=(await(await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{...H,'X-Goog-FieldMask':MASK.map(m=>'places.'+m).join()},body:JSON.stringify({textQuery:q,...(at&&{locationBias:{circle:{center:{latitude:+at[1],longitude:+at[2]},radius:500}}})})})).json()).places?.[0];
- if(!p?.id)throw Error('Shop not found. Fill details by hand.');
- const ph=p.nationalPhoneNumber||'',d=ph.replace(/\D/g,'').slice(-10);
- return{name:p.displayName?.text,address:p.formattedAddress,phone:ph,whatsapp:/^[6-9]/.test(d)&&d.length===10?'91'+d:'',type:p.primaryTypeDisplayName?.text,hours:p.regularOpeningHours?.weekdayDescriptions?.join(', '),placeId:p.id,maps:url||p.googleMapsUri,instagram:await insta(p.websiteUri),website:/^https:/.test(p.websiteUri)&&!/instagram\.com/.test(p.websiteUri)?p.websiteUri:''}}
+const BASE_FIELDS=['id','displayName','formattedAddress','nationalPhoneNumber','internationalPhoneNumber','primaryTypeDisplayName','regularOpeningHours','websiteUri','googleMapsUri','businessStatus'];
+const SEARCH_FIELDS=BASE_FIELDS.map(x=>'places.'+x).join(',');
+const allowedHost=h=>/(^|\\.)(google\\.com|google\\.co\\.in|google\\.co|goo\\.gl|g\\.page|maps\\.app\\.goo\\.gl)$/.test(h);
+const digits=v=>String(v||'').replace(/\\D/g,'');
+const normalizeIN=v=>{let d=digits(v);if(d.startsWith('0091'))d=d.slice(4);if(d.startsWith('91')&&d.length===12)d=d.slice(2);if(d.startsWith('0')&&d.length===11)d=d.slice(1);return /^[6-9]\\d{9}$/.test(d)?'91'+d:''};
+function parseUrlText(u){const path=(u.pathname.match(/\\/place\\/([^/]+)/)||[])[1]||'';const raw=path||u.searchParams.get('q')||u.searchParams.get('query')||'';try{return decodeURIComponent(raw.replace(/\\+/g,' '))}catch{return raw.replace(/\\+/g,' ')}}
+async function finalMapsUrl(raw){let u=new URL(raw);if(!['https:'].includes(u.protocol))throw Error('Use a secure https Google Maps link.');if(!allowedHost(u.hostname))throw Error('This is not a supported Google Maps link.');try{const r=await fetch(u,{redirect:'follow',signal:AbortSignal.timeout(7000)});if(r.url){const f=new URL(r.url);if(allowedHost(f.hostname))u=f}}catch{}return u}
+async function publicSocials(site){const out={};if(!site)return out;let u;try{u=new URL(site)}catch{return out}if(u.protocol!=='https:'||!u.hostname.includes('.'))return out;try{const r=await fetch(u,{redirect:'follow',signal:AbortSignal.timeout(5000),headers:{'User-Agent':'Mozilla/5.0 (compatible; ReviewStudio/1.0)'}});if(!r.ok)return out;const html=(await r.text()).slice(0,1500000);const patterns={instagram:/https?:\\?\\?\\/?\\/?(?:www\\.)?instagram\\.com\\/([A-Za-z0-9_.]{2,30})/i,facebook:/https?:\\?\\?\\/?\\/?(?:www\\.)?facebook\\.com\\/([^"'\\s<>]+)/i,youtube:/https?:\\?\\?\\/?\\/?(?:www\\.)?(?:youtube\\.com\\/(?:@|channel\\/|c\\/)|youtu\\.be\\/)([^"'\\s<>]+)/i};for(const [k,re] of Object.entries(patterns)){const m=html.match(re);if(m)out[k]='https://'+(k==='youtube'&&m[0].includes('youtu.be')?'youtu.be/':'www.'+k+'.com/')+m[1].replace(/&amp;.*/,'').replace(/\\/$/,'')}return out}catch{return out}}
+async function enrich({url}){if(!url)throw Error('Paste a website or Instagram URL.');let u;try{u=new URL(url)}catch{throw Error('Enter a full link beginning with https://')}if(u.protocol!=='https:')throw Error('Use a secure https link.');if(/(^|\\.)instagram\\.com$/i.test(u.hostname)){const username=u.pathname.split('/').filter(Boolean)[0];if(!username||['p','reel','stories','explore'].includes(username))throw Error('Paste the business profile URL, not a post URL.');return{instagram:'https://www.instagram.com/'+username+'/'}}const socials=await publicSocials(u.href);return{website:u.href,...socials}}
+async function lookup({url,placeId,query}){let q=query||'',at,u;
+ if(url&&!placeId){u=await finalMapsUrl(url);placeId=u.searchParams.get('placeid')||u.searchParams.get('query_place_id')||u.searchParams.get('place_id')||'';const token=u.href.match(/(ChIJ[A-Za-z0-9_-]{10,})/);if(!placeId&&token)placeId=token[1];q=parseUrlText(u);const coord=u.href.match(/!3d(-?[\\d.]+)!4d(-?[\\d.]+)/);if(coord)at=coord}
+ const key=process.env.GOOGLE_PLACES_KEY;if(!key)throw Object.assign(new Error('Google Places is not connected yet. Add GOOGLE_PLACES_KEY in Vercel → Settings → Environment Variables, then redeploy.'),{status:503});
+ const H={'Content-Type':'application/json','X-Goog-Api-Key':key};let p,err;
+ if(placeId){const r=await fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(placeId),{headers:{...H,'X-Goog-FieldMask':BASE_FIELDS.join(',')},signal:AbortSignal.timeout(9000)});p=await r.json();if(!r.ok)throw Object.assign(new Error(p.error?.message||'Google could not find this Place ID.'),{status:r.status})}
+ else if(q){const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{...H,'X-Goog-FieldMask':SEARCH_FIELDS},body:JSON.stringify({textQuery:q,languageCode:'en',regionCode:'IN',...(at?{locationBias:{circle:{center:{latitude:+at[1],longitude:+at[2]},radius:500}}}:{})}),signal:AbortSignal.timeout(9000)});const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error?.message||'Google Places search failed.'),{status:r.status});p=j.places?.[0]}
+ else throw Object.assign(new Error('Could not read a shop name from this Maps link. Try the full Google Maps share link.'),{status:422});
+ if(!p?.id||!p.displayName?.text)throw Object.assign(new Error('Google did not return a business name. Search by the exact shop name and area, or enter it manually.'),{status:404});
+ const phone=p.internationalPhoneNumber||p.nationalPhoneNumber||'',website=p.websiteUri||'',socials=await publicSocials(website);
+ return{name:p.displayName.text,address:p.formattedAddress||'',phone,whatsapp:normalizeIN(phone),type:p.primaryTypeDisplayName?.text||'',hours:p.regularOpeningHours?.weekdayDescriptions?.join(' · ')||'',placeId:p.id,maps:u?.href||p.googleMapsUri||url||'',website,instagram:socials.instagram||'',facebook:socials.facebook||'',youtube:socials.youtube||''}}
 module.exports=async(req,res)=>{res.setHeader('Cache-Control','no-store');try{
- if(req.method==='GET'){const id=String(req.query.id||'').replace(/[^a-z0-9-]/g,'');const [s]=await db('?id=eq.'+id);if(s?.data.expiry&&Date.parse(s.data.expiry)+864e5<Date.now())return res.status(403).json({error:'Expired'});return s?res.json(s.data):res.status(404).json({error:'Not found'})}
+ if(req.method==='GET'){const id=String(req.query.id||'').replace(/[^a-z0-9-]/g,'');const [s]=await db('?id=eq.'+id);if(s?.data?.expiry&&Date.parse(s.data.expiry)+864e5<Date.now())return res.status(403).json({error:'Expired'});return s?res.json(s.data):res.status(404).json({error:'Not found'})}
  const b=req.body||{};if(!process.env.ADMIN_PASSWORD||b.password!==process.env.ADMIN_PASSWORD)return res.status(401).json({error:'Wrong password'});
  if(b.action==='lookup')return res.json(await lookup(b));
+ if(b.action==='enrich')return res.json(await enrich(b));
  if(b.action==='stats'){const since=new Date(Date.now()-30*864e5).toISOString();return res.json(await db('?select=kind,msg,at&shop=eq.'+String(b.id).replace(/[^a-z0-9-]/g,'')+'&at=gte.'+since+'&order=at.desc&limit=1000',{table:'events'}))}
  if(b.action==='list')return res.json(await db('?select=id,data&order=id'));
- const id=String(b.shop?.id||'');if(!/^[a-z0-9-]{2,60}$/.test(id))return res.status(400).json({error:'Link name: a-z, 0-9 and - only'});
- if(b.isNew&&(await db('?id=eq.'+id)).length)return res.status(409).json({error:'This link name is already used. Change it.'});
- await db('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id,data:b.shop})});res.json({ok:true})
-}catch(e){res.status(500).json({error:e.message})}};
+ const id=String(b.shop?.id||'').toLowerCase();const name=String(b.shop?.name||'').trim(),address=String(b.shop?.address||'').trim();
+ if(!/^[a-z0-9-]{2,60}$/.test(id))return res.status(400).json({error:'Page link name must use 2–60 letters, numbers or hyphens.'});
+ if(!name||name===address||(/,/.test(name)&&/\\d/.test(name)))return res.status(400).json({error:'Enter the real business name, not its address.'});
+ if(b.isNew&&(await db('?id=eq.'+id)).length)return res.status(409).json({error:'This page link is already used. Choose another name.'});
+ await db('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id,data:b.shop})});return res.json({ok:true})
+}catch(e){return res.status(e.status||500).json({error:e.message||'Something went wrong'})}};
