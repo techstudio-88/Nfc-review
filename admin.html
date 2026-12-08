@@ -24,7 +24,7 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 </style></head><body>
 <header class="top"><div class="logo"><div class="mark">✦</div><div><b>Review Studio</b><small>Business workspace</small></div></div><div class="topright"><div class="status"><i class="dot"></i> Workspace ready</div></div></header>
 <main class="wrap">
-<div class="hero"><div><div class="eyebrow">NFC review management</div><h1>Make every review count.</h1><p>Create a branded review page in a few steps. Start with a Google Maps link and we’ll fill in the business details we can find.</p></div><div class="hero-actions"><button class="btn secondary" id="newShop">＋ New shop</button><button class="btn soft" id="showShops">Your shops</button></div></div>
+<div class="hero"><div><div class="eyebrow">NFC review management</div><h1>Make every review count.</h1><p>Create a branded review page in a few steps. Paste your client’s details once and we’ll sort them into the correct fields.</p></div><div class="hero-actions"><button class="btn secondary" id="newShop">＋ New shop</button><button class="btn soft" id="showShops">Your shops</button></div></div>
 <div class="grid"><div class="left">
 <section class="panel">
 <div class="panel-head"><div><h2>Admin access</h2><p>Enter your workspace password once to save and manage shops.</p></div><span class="step">01</span></div>
@@ -32,19 +32,19 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 <div class="message" id="authMsg"></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><h2>Import business details</h2><p>Paste the shop’s Google Maps share link. We’ll fetch its name, address, phone, category, hours and website when available.</p></div><span class="step">02</span></div>
-<div class="sourcebox"><label for="mapsUrl">GOOGLE MAPS LINK</label><div class="source-row"><input id="mapsUrl" type="url" placeholder="Paste Google Maps / maps.app.goo.gl link"><button class="btn primary" id="fetchMaps">Fetch details ↗</button></div><div class="help">Short links are supported. If you only have a website or Instagram profile, use the optional field below.</div></div>
-<div class="field" style="margin-top:13px"><label for="sourceUrl">WEBSITE OR INSTAGRAM (OPTIONAL)</label><div class="source-row"><input id="sourceUrl" type="url" placeholder="https://yourbusiness.com or instagram.com/yourshop"><button class="btn secondary" id="fetchSocial">Import links</button></div><div class="help">Instagram is not provided by Google Places. We can detect it when the business website publicly links to it, or use the Instagram URL you provide.</div></div>
-<div class="message" id="importMsg" role="status"></div>
-</section>
-<section class="panel">
+<div class="panel-head"><div><h2>Paste client details</h2><p>Paste the complete WhatsApp message or business brief. The form below will be filled automatically.</p></div><span class="step">02</span></div>
+<div class="sourcebox"><label for="clientText">CLIENT MESSAGE / BUSINESS DETAILS</label>
+<textarea id="clientText" style="width:100%;min-height:190px;border:1px solid #dfe8e2;background:#fff;border-radius:11px;padding:12px;color:var(--ink);resize:vertical" placeholder="Business Name: Sharma Sweets&#10;Phone: 9876543210&#10;WhatsApp: 9876543210&#10;Address: Main Market, Meerut&#10;Category: Sweets&#10;Opening Hours: 9 AM - 10 PM&#10;Instagram: https://instagram.com/...&#10;Website: https://...&#10;UPI: sharma@upi"></textarea>
+<div class="actions"><button class="btn primary" id="autofill">Auto-fill form ↓</button><button class="btn secondary" id="clearPaste">Clear text</button></div>
+<div class="help">Recognises common labels, Indian phone numbers, social links, categories, opening hours and UPI IDs. Works without  or paid APIs. Check the filled details before saving.</div></div>
+<div class="message" id="importMsg" role="status"></div></section><section class="panel">
 <div class="panel-head"><div><h2>Business profile</h2><p>Check the imported details. You only need to fill what is missing or incorrect.</p></div><span class="step">03</span></div>
 <div class="formgrid">
 <div class="field"><label for="name">SHOP / BUSINESS NAME *</label><input id="name" placeholder="e.g. Sharma Sweets" autocomplete="organization"></div>
 <div class="field"><label for="id">PAGE LINK NAME</label><input id="id" placeholder="auto-created-from-shop-name"></div>
 <div class="field"><label for="type">BUSINESS CATEGORY</label><select id="type"><option value="">Choose category</option><option>Restaurant</option><option>Cafe</option><option>Bakery</option><option>Sweets</option><option>Grocery</option><option>Salon</option><option>Gym</option><option>Clinic</option><option>Fashion</option><option>Jewellery</option><option>Electronics</option><option>Automotive</option><option>Hotel</option><option>Education</option><option>Flowers</option><option>Other</option></select></div>
 <div class="field"><label for="tagline">SHORT TAGLINE</label><input id="tagline" placeholder="A short line about your business"></div>
-<div class="field wide"><label for="address">BUSINESS ADDRESS</label><input id="address" placeholder="Address imported from Google Maps"></div>
+<div class="field wide"><label for="address">BUSINESS ADDRESS</label><input id="address" placeholder="Address imported from "></div>
 <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" inputmode="tel" placeholder="+91 98765 43210"></div>
 <div class="field"><label for="whatsapp">WHATSAPP NUMBER</label><div class="prefix"><span>+91</span><input id="whatsapp" inputmode="numeric" maxlength="10" placeholder="9876543210"></div><div class="help">India code is already added. Enter the 10-digit mobile number only.</div></div>
 <div class="field"><label for="hours">OPENING HOURS</label><input id="hours" placeholder="e.g. Mon–Sun, 9 AM–9 PM"></div>
@@ -62,7 +62,7 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 <div class="field"><label for="offer">OFFER / ABOUT TEXT</label><input id="offer" placeholder="Optional short description"></div>
 <div class="field"><label for="menu">MENU LINK</label><input id="menu" type="url" placeholder="https://"></div>
 <div class="field"><label for="upi">UPI ID</label><input id="upi" placeholder="business@upi"></div>
-<div class="field"><label for="placeId">GOOGLE PLACE ID</label><input id="placeId" placeholder="Auto-filled from Google Maps"></div>
+
 <div class="field"><label for="reviewUrl">GOOGLE REVIEW LINK (FALLBACK)</label><input id="reviewUrl" type="url" placeholder="Auto-created from Place ID"></div>
 <div class="field"><label for="more">OTHER LINKS</label><textarea id="more" placeholder="Name | https://link (one per line)"></textarea></div>
 <div class="field"><label for="expiry">PAGE EXPIRY (OPTIONAL)</label><input id="expiry" type="date"></div>
@@ -84,7 +84,7 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 <script>
 const $=id=>document.getElementById(id);
 const THEMES={general:['#F6F7FB','#1F2A44','#FFC93C','🛍️🎁⭐🛒'],restaurant:['#FFF6F0','#7A1F1F','#FF9F1C','🍛🍲🥘🫓'],cafe:['#F7F1EA','#3E2723','#D7A86E','☕🥐🍰🍪'],bakery:['#FFF5F7','#8E3B5A','#FFC2D1','🎂🧁🍞🥨'],sweets:['#FFF8E7','#8A2D0B','#FFB000','🍬🍮🍩🪔'],grocery:['#F4FAEE','#2E5E1E','#F4D35E','🍎🥦🌾🧃'],salon:['#FBF3FF','#4A1D6A','#F2A6FF','💇💅💄🪞'],gym:['#F2F2F2','#17171C','#D4FF3F','🏋️💪🥤👟'],clinic:['#EFF8FF','#0B4F7A','#6FE7DD','🩺💊🦷❤️'],fashion:['#FAF7F5','#2B2024','#E8B4A0','👗👜👠🕶️'],jewellery:['#FBF8EF','#3B1F3F','#E6C15A','💍👑📿💎'],electronics:['#F0F3FF','#101B4D','#4DE1FF','📱💻🎧⌚'],auto:['#F5F6F7','#232B33','#FF5A36','🚗🏍️🔧🛞'],hotel:['#F3F7F6','#12343B','#E1B382','🏨🛎️🛏️🧳'],education:['#F4F6FF','#27348B','#FFD23F','📚🎓✏️🏆'],flowers:['#F7FBF4','#37562B','#FF8FA3','💐🌹🌻🪴']};
-const fields=['id','name','type','tagline','address','phone','whatsapp','hours','products','website','instagram','facebook','youtube','logo','offer','menu','upi','placeId','reviewUrl','more','expiry','theme','emojis','bg','p','a','maps'];
+const fields=['id','name','type','tagline','address','phone','whatsapp','hours','products','website','instagram','facebook','youtube','logo','offer','menu','upi','reviewUrl','more','expiry','theme','emojis','bg','p','a'];
 const defaults={theme:'general'};
 let locked=false,currentId='',currentLink='',qr=null,loadTimer=null;
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,55)||'my-business';
@@ -92,7 +92,7 @@ const normalizeWhatsApp=v=>{let d=String(v||'').replace(/\D/g,'');if(d.startsWit
 const isAddressLike=v=>{const s=String(v||'').trim();return !s||(/,/.test(s)&&/\d/.test(s))||/^\d{1,5}\s+\S+/.test(s)};
 const api=async body=>{const r=await fetch('/api/shop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,password:$('pass').value})});const j=await r.json().catch(()=>({error:'Unexpected server response'}));if(!r.ok)throw Error(j.error||'Request failed');return j};
 function message(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error)}
-function data(){const d={};for(const k of fields)d[k]=($(k)?.value||'').trim();d.maps=$('mapsUrl').value.trim()||d.maps;d.whatsapp=normalizeWhatsApp(d.whatsapp);if(d.whatsapp)d.whatsapp='91'+d.whatsapp;return d}
+function data(){const d={};for(const k of fields)d[k]=($(k)?.value||'').trim();d.whatsapp=normalizeWhatsApp(d.whatsapp);if(d.whatsapp)d.whatsapp='91'+d.whatsapp;return d}
 function preview(){const f=$('pv');if(f.contentWindow)f.contentWindow.postMessage(data(),location.origin)}
 function setField(k,v){if(v!==undefined&&v!==null&&String(v).trim()!==''&&$(k))$(k).value=String(v)}
 function themeFor(v){const s=String(v||'').toLowerCase();const rules=[['restaurant','restaurant|dhaba|food'],['cafe','cafe|coffee'],['bakery','bakery|cake'],['sweets','sweet|mithai'],['grocery','grocery|kirana|supermarket'],['salon','salon|beauty|parlour|parlor'],['gym','gym|fitness'],['clinic','clinic|doctor|dentist|hospital|pharmacy'],['fashion','cloth|fashion|boutique'],['jewellery','jewel'],['electronics','electronic|mobile'],['auto','car|garage|motor|automotive'],['hotel','hotel|lodging|resort'],['education','school|coaching|institute|classes'],['flowers','florist|flower']];return rules.find(x=>new RegExp(x[1]).test(s))?.[0]||'general'}
@@ -106,14 +106,53 @@ $('theme').addEventListener('change',()=>setTheme($('theme').value));
 document.querySelectorAll('input,select,textarea').forEach(el=>{el.addEventListener('input',preview);el.addEventListener('change',preview)});
 $('pv').addEventListener('load',preview);
 $('phone').addEventListener('blur',()=>{if(!$('whatsapp').value){const w=normalizeWhatsApp($('phone').value);if(w)$('whatsapp').value=w;preview()}});
-function applyImported(o){const map={name:'name',address:'address',phone:'phone',whatsapp:'whatsapp',type:'type',hours:'hours',placeId:'placeId',website:'website',instagram:'instagram',facebook:'facebook',youtube:'youtube'};for(const [src,dst] of Object.entries(map))setField(dst,o[src]);if(o.maps)$('mapsUrl').value=o.maps;if(o.type){const exists=[...$('type').options].some(x=>x.value===o.type);if(!exists)$('type').add(new Option(o.type,o.type));$('type').value=o.type;const t=themeFor(o.type);setTheme(t)}if(o.name)autoSlug();preview()}
-async function fetchMaps(){const url=$('mapsUrl').value.trim();if(!url)throw Error('Paste a Google Maps link first.');message('importMsg','Finding this business on Google Maps…');const o=await api({action:'lookup',url});applyImported(o);message('importMsg','Business details imported. Check the name, phone and address before saving.');}
-async function fetchSocial(){const url=$('sourceUrl').value.trim();if(!url)throw Error('Paste a website or Instagram URL first.');message('importMsg','Checking public business links…');const o=await api({action:'enrich',url});applyImported(o);message('importMsg','Available website and social links imported. Some businesses do not publish these details.');}
-$('fetchMaps').onclick=async()=>{try{await fetchMaps()}catch(e){message('importMsg',e.message,true)}};
-$('fetchSocial').onclick=async()=>{try{await fetchSocial()}catch(e){message('importMsg',e.message,true)}};
-$('mapsUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('fetchMaps').click()});
-$('sourceUrl').addEventListener('keydown',e=>{if(e.key==='Enter')$('fetchSocial').click()});
-function reset(){locked=false;currentId='';currentLink='';for(const k of fields)if($(k))$(k).value='';$('mapsUrl').value='';$('sourceUrl').value='';$('result').classList.remove('show');$('copy').hidden=true;setTheme('general');message('saveMsg','');message('importMsg','');preview();window.scrollTo({top:0,behavior:'smooth'})}
+function applyDetected(o){
+ const keys=['name','address','phone','whatsapp','type','hours','products','tagline','website','instagram','facebook','youtube','upi','reviewUrl'];
+ keys.forEach(k=>{if(o[k])setField(k,o[k])});
+ if(o.type){if(![...$('type').options].some(x=>x.value.toLowerCase()===o.type.toLowerCase()))$('type').add(new Option(o.type,o.type));$('type').value=o.type;setTheme(themeFor(o.type))}
+ if(o.name)autoSlug();preview();
+}
+function detectClientDetails(raw){
+ const text=String(raw||'').trim(), lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean), out={};
+ const aliases={
+ name:['business name','shop name','company name','hotel name','restaurant name','brand name','name'],
+ address:['business address','shop address','full address','address','location'],
+ phone:['mobile number','contact number','phone number','telephone','phone','mobile','contact'],
+ whatsapp:['whatsapp number','whatsapp','wa number'],
+ type:['business category','category','business type','type'],
+ hours:['opening hours','working hours','timing','timings','hours','open time'],
+ products:['products and services','products/services','services','products','menu'],
+ tagline:['tagline','slogan','short description'],website:['website','web'],instagram:['instagram','insta'],
+ facebook:['facebook','fb'],youtube:['youtube'],upi:['upi id','upi'],
+ reviewUrl:['google review link','review link','review url']
+ };
+ for(const line of lines){
+  const pos=line.search(/[:=]/);if(pos<1)continue;
+  const key=line.slice(0,pos).trim().toLowerCase().replace(/[^a-z ]/g,'').trim();
+  const value=line.slice(pos+1).trim();if(!value)continue;
+  for(const [field,names] of Object.entries(aliases)){if(names.includes(key)&&!out[field]){out[field]=value;break}}
+ }
+ const urls=text.match(/https?:\/\/[^\s<>"']+/gi)||[];
+ for(const rawUrl of urls){const u=rawUrl.replace(/[),.;]+$/,'');const low=u.toLowerCase();
+  if(low.includes('instagram.com')&&!out.instagram)out.instagram=u;
+  else if(low.includes('facebook.com')&&!out.facebook)out.facebook=u;
+  else if((low.includes('youtube.com')||low.includes('youtu.be'))&&!out.youtube)out.youtube=u;
+  else if(!out.website&&!low.includes('google.')&&!low.includes('maps.app')&&!low.includes('g.page')&&!low.includes('instagram.com')&&!low.includes('facebook.com'))out.website=u;
+ }
+ const phones=text.match(/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/g)||[];
+ const clean=v=>{let d=v.replace(/\D/g,'');if(d.startsWith('91')&&d.length===12)d=d.slice(2);return d.slice(-10)};
+ if(!out.phone&&phones[0])out.phone=clean(phones[0]);
+ if(!out.whatsapp)out.whatsapp=phones[1]?clean(phones[1]):out.phone;
+ if(!out.type){const t=themeFor(text);const labels={restaurant:'Restaurant',cafe:'Cafe',bakery:'Bakery',sweets:'Sweets',grocery:'Grocery',salon:'Salon',gym:'Gym',clinic:'Clinic',fashion:'Fashion',jewellery:'Jewellery',electronics:'Electronics',auto:'Automotive',hotel:'Hotel',education:'Education',flowers:'Flowers'};if(labels[t])out.type=labels[t]}
+ if(!out.name){const first=lines.find(x=>!/^https?:\/\//i.test(x)&&!/[6-9]\d{9}/.test(x)&&!/^(hi|hello|details|business details|shop details)$/i.test(x));if(first){const v=first.replace(/^(business|shop|brand|name)\s*[:=-]\s*/i,'').trim();if(v.length<70&&!/\d{5,}/.test(v)&&!/:/.test(v))out.name=v}}
+ if(!out.address){const m=text.match(/(?:address|located at|location)\s*[:=-]\s*([^\n]+)/i);if(m)out.address=m[1].trim()}
+ if(!out.hours){const m=text.match(/(?:mon|tue|wed|thu|fri|sat|sun|daily|every day)[^\n]{0,80}(?:am|pm|\d\s*[-–to]+\s*\d)/i);if(m)out.hours=m[0].trim()}
+ if(!out.upi){const m=text.match(/\b[A-Za-z0-9._-]{2,}@[A-Za-z]{2,}\b/);if(m)out.upi=m[0]}
+ return out;
+}
+$('autofill').onclick=()=>{const raw=$('clientText').value.trim();if(!raw){message('importMsg','Paste the client’s details first.',true);return}const found=detectClientDetails(raw),count=Object.keys(found).length;if(!count){message('importMsg','Could not identify enough details. Try labels such as Name:, Phone:, Address: and Instagram:.',true);return}applyDetected(found);message('importMsg',count+' field(s) detected and filled. Review the form before saving.')};
+$('clearPaste').onclick=()=>{$('clientText').value='';message('importMsg','Paste box cleared.')};
+function reset(){locked=false;currentId='';currentLink='';for(const k of fields)if($(k))$(k).value='';$('clientText').value='';$('result').classList.remove('show');$('copy').hidden=true;setTheme('general');message('saveMsg','');message('importMsg','');preview();window.scrollTo({top:0,behavior:'smooth'})}
 $('newShop').onclick=reset;
 $('save').onclick=async()=>{try{const d=data();if(!d.name)throw Error('Shop name is required. It must be the actual business name, not its address.');if(isAddressLike(d.name))throw Error('This looks like an address, not a shop name. Enter the actual business name.');if(!d.id||d.id.length<2)throw Error('Add a short page link name.');message('saveMsg','Saving your review page…');await api({action:'save',shop:d,isNew:!currentId});locked=true;$('id').readOnly=true;currentId=d.id;currentLink=location.origin+'/r/'+d.id;$('pageLink').href=currentLink;$('pageLink').textContent=currentLink;$('result').classList.add('show');$('copy').hidden=false;renderQr();message('saveMsg','Saved. Your shop page is live.');}catch(e){message('saveMsg',e.message,true)}};
 function renderQr(){const target=$('qr');target.replaceChildren();new QRCode(target,{text:currentLink,width:120,height:120});}
@@ -121,6 +160,6 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(currentLink)
 $('downloadQr').onclick=()=>{const img=$('qr').querySelector('img'),canvas=$('qr').querySelector('canvas');const url=img?.src||canvas?.toDataURL();if(!url)return;const a=document.createElement('a');a.href=url;a.download=(currentId||'shop')+'-qr.png';a.click()};
 $('reloadShops').onclick=loadShops;$('showShops').onclick=()=>{$('shopsPanel').scrollIntoView({behavior:'smooth'});loadShops()};$('pass').addEventListener('change',()=>{if($('pass').value)loadShops()});
 async function loadShops(){try{message('shopsMsg','Loading saved shops…');const list=await api({action:'list'});$('shops').replaceChildren();if(!list.length){message('shopsMsg','No shops yet. Create your first review page above.');return}message('shopsMsg',list.length+' saved shop(s)');for(const s of list){const card=document.createElement('div');card.className='shopcard';const info=document.createElement('div'),name=document.createElement('b'),meta=document.createElement('small');name.textContent=s.data?.name||s.id;meta.textContent='/r/'+s.id+' · '+(s.data?.type||'Business');info.append(name,meta);const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit';edit.onclick=()=>editShop(s);card.append(info,edit);$('shops').append(card)}}catch(e){message('shopsMsg',e.message,true)}}
-async function editShop(s){reset();locked=true;currentId=s.id;$('id').value=s.id;$('id').readOnly=true;for(const k of fields)if(s.data?.[k]!==undefined&&$(k))$(k).value=s.data[k];$('whatsapp').value=normalizeWhatsApp(s.data?.whatsapp);if(s.data?.theme)setTheme(s.data.theme);$('mapsUrl').value=s.data?.maps||'';preview();message('saveMsg','Editing '+(s.data?.name||s.id)+'. Save changes when ready.');window.scrollTo({top:0,behavior:'smooth'});try{const ev=await api({action:'stats',id:s.id}),count=k=>ev.filter(x=>x.kind===k).length;message('shopsMsg',(s.data?.name||s.id)+': '+count('tap')+' page opens and '+count('post')+' Google review clicks in the last 30 days.')}catch{}}
+async function editShop(s){reset();locked=true;currentId=s.id;$('id').value=s.id;$('id').readOnly=true;for(const k of fields)if(s.data?.[k]!==undefined&&$(k))$(k).value=s.data[k];$('whatsapp').value=normalizeWhatsApp(s.data?.whatsapp);if(s.data?.theme)setTheme(s.data.theme);preview();message('saveMsg','Editing '+(s.data?.name||s.id)+'. Save changes when ready.');window.scrollTo({top:0,behavior:'smooth'});try{const ev=await api({action:'stats',id:s.id}),count=k=>ev.filter(x=>x.kind===k).length;message('shopsMsg',(s.data?.name||s.id)+': '+count('tap')+' page opens and '+count('post')+' Google review clicks in the last 30 days.')}catch{}}
 message('shopsMsg','Enter your admin password to load saved shops.');
 </script></body></html>
