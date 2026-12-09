@@ -462,9 +462,9 @@ function apply(c){
   $('reviewChips').replaceChildren(...em.map(e=>Object.assign(document.createElement('span'),{textContent:e})));
   GOOGLE_REVIEW_URL=safe(c.reviewUrl)?c.reviewUrl:c.placeId?'https://search.google.com/local/writereview?placeid='+encodeURIComponent(c.placeId):safe(c.maps)?c.maps:'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name);
   $('again2').href=GOOGLE_REVIEW_URL; $('googleDirect').href=GOOGLE_REVIEW_URL;
-  ['igTop','igBottom'].forEach(id=>{const x=$(id);x.hidden=!safe(c.instagram);x.style.display=x.hidden?'none':'';if(!x.hidden)x.href=c.instagram});
+  ['igTop','igBottom'].forEach(id=>{const x=$(id);x.hidden=false;x.style.display='';x.href=safe(c.instagram)?c.instagram:'https://www.instagram.com/';x.textContent=id==='igTop'?'📸 Follow us':'📸 Instagram'});
   $('info').textContent=[c.offer&&'🎁 '+c.offer,c.address,c.hours].filter(Boolean).join(' | ');
-  const L=[['📞 Call',c.phone&&'tel:'+c.phone],['💬 WhatsApp',c.whatsapp&&'https://wa.me/'+c.whatsapp.replace(/\D/g,'')],['📍 Map',c.maps],['▶️ YouTube',c.youtube],['👍 Facebook',c.facebook],['🌐 Website',c.website],['📋 Menu',c.menu],['💸 Pay by UPI',c.upi&&'upi://pay?pa='+encodeURIComponent(c.upi)],...(c.more||'').split('\n').map(l=>l.split('|').map(x=>x.trim()))];
+  const L=[['📞 Call',c.phone&&'tel:'+c.phone],['💬 WhatsApp',c.whatsapp&&'https://wa.me/'+c.whatsapp.replace(/\D/g,'')],['📍 Map',c.maps||'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name)],['▶️ YouTube',safe(c.youtube)?c.youtube:'https://www.youtube.com/'],['👍 Facebook',safe(c.facebook)?c.facebook:'https://www.facebook.com/'],['🌐 Website',c.website],['📋 Menu',c.menu],['💸 Pay by UPI',c.upi&&'upi://pay?pa='+encodeURIComponent(c.upi)],...(c.more||'').split('\n').map(l=>l.split('|').map(x=>x.trim()))];
   $('links').replaceChildren(...L.filter(x=>safe(x[1])).map(x=>Object.assign(document.createElement('a'),{className:'btn ghost',textContent:x[0],href:x[1],target:'_blank',rel:'noopener'})));
 }
 function start(c){apply(c);log('tap')}
