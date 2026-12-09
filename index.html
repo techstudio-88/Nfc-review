@@ -448,7 +448,8 @@ const safe=u=>/^(https:|tel:|upi:)/.test(u||'');
 function apply(c){
   const rawName=String(c.name||c.displayName||c.shopName||'').trim(),address=String(c.address||'').trim(); const invalidName=!rawName||rawName===address||(/,/.test(rawName)&&/\\d/.test(rawName))||/^\\d{1,5}\\s+\\S+/.test(rawName); CFG={...c,name:invalidName?'Welcome':rawName}; const t=THEMES[c.theme]||THEMES.general, st=document.documentElement.style;
   const p=c.p||t[1], a=c.a||t[2], green=p.toUpperCase()==='#0F3D2E';
-  const V={'--pasture':p,'--pasture-2':green?'#17573F':`color-mix(in srgb,${p} 82%,white)`,'--leaf':green?'#2A9D68':`color-mix(in srgb,${p} 65%,white)`,'--butter':a,'--butter-d':`color-mix(in srgb,${a} 82%,black)`,'--mint':c.bg||t[0]};
+  const bgCandidate=String(c.bg||'').trim(); const bgHex=bgCandidate.match(/^#([0-9a-f]{6})$/i); let useBg=bgCandidate||t[0]; if(bgHex){const n=parseInt(bgHex[1],16),r=(n>>16)&255,g=(n>>8)&255,b=n&255; if(Math.max(r,g,b)-Math.min(r,g,b)<16 && (r+g+b)/3>220) useBg=t[0];} 
+  const V={'--pasture':p,'--pasture-2':green?'#17573F':`color-mix(in srgb,${p} 82%,white)`,'--leaf':green?'#2A9D68':`color-mix(in srgb,${p} 65%,white)`,'--butter':a,'--butter-d':`color-mix(in srgb,${a} 82%,black)`,'--mint':useBg};
   for(const k in V) st.setProperty(k,V[k]);
   document.querySelector('.brand').textContent=CFG.name; $('splashName').textContent=CFG.name==='Welcome'?'Thanks for visiting':'Welcome to '+CFG.name; document.title=CFG.name+' | Rate us';
   document.querySelector('.tag').textContent=c.tagline||'Your experience matters. Share it with us.';
