@@ -10,16 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pasture:#0F3D2E;      /* गहरा हरा */
-    --pasture-2:#17573F;
-    --leaf:#2A9D68;
-    --butter:#FFC93C;       /* मक्खन पीला */
-    --butter-d:#F2B01E;
+    --pasture:#174A75;
+    --pasture-2:#12395B;
+    --leaf:#16A6A0;
+    --butter:#FFC93C;
+    --butter-d:#E5A91B;
     --milk:#FFFFFF;
-    --mint:#F1F8F3;         /* पेज बैकग्राउंड */
-    --line:#D6E6DC;
-    --ink:#0B2A20;
-    --muted:#55705F;
+    --mint:#F2F7FA;
+    --line:#D8E5EE;
+    --ink:#152B3C;
+    --muted:#5A7184;
     --r:20px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -148,6 +148,10 @@
   .ghost{background:transparent;color:var(--pasture-2);border:2px solid var(--line)}
   .ghost:hover{background:var(--mint)}
   .insta{background:linear-gradient(45deg,#F9A03F,#E1306C 55%,#833AB4);color:#fff}
+  .social-title{margin-top:18px;text-align:left;font-family:'Baloo 2',sans-serif;font-size:1.05rem;color:var(--pasture)}
+  .social-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .social-links .btn{margin-top:0;font-size:1rem;padding:11px 10px}
+  @media(max-width:360px){.social-links{grid-template-columns:1fr}}
 
   /* लोडर */
   .loader{display:none;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:var(--pasture-2);font-weight:700}
@@ -285,8 +289,7 @@
   <section class="card about" aria-labelledby="ab">
     <h2 id="ab">About this business</h2>
     <p id="aboutText">Thanks for supporting a local business. Your honest feedback helps us improve.</p>
-    <ul class="items" id="items"><li><span>⭐</span>Honest feedback</li><li><span>🤝</span>Friendly team</li><li><span>💬</span>Customer care</li><li><span>✨</span>Always improving</li></ul><p id="info"></p><div id="links"></div><button class="btn ghost" id="fb">Private feedback to owner</button>
-    <a class="btn insta" id="igBottom" hidden target="_blank" rel="noopener">Follow on Instagram</a>
+    <ul class="items" id="items"><li><span>⭐</span>Honest feedback</li><li><span>🤝</span>Friendly team</li><li><span>💬</span>Customer care</li><li><span>✨</span>Always improving</li></ul><p id="info"></p><h3 class="social-title">Connect with us</h3><div id="links" class="social-links"></div><button class="btn ghost" id="fb">Private feedback to owner</button>
     <a class="btn ghost" id="googleDirect" target="_blank" rel="noopener">Open Google business page</a>
   </section>
 
@@ -297,7 +300,7 @@
 
 <script>
 // name, background, primary, accent, product emojis
-const THEMES={dairy:['#F1F8F3','#0F3D2E','#FFC93C','🥛🧈🧀🍦'],restaurant:['#FFF6F0','#7A1F1F','#FF9F1C','🍛🍲🥘🫓'],cafe:['#F7F1EA','#3E2723','#D7A86E','☕🥐🍰🍪'],bakery:['#FFF5F7','#8E3B5A','#FFC2D1','🎂🧁🍞🥨'],sweets:['#FFF8E7','#8A2D0B','#FFB000','🍬🍮🍩🪔'],grocery:['#F4FAEE','#2E5E1E','#F4D35E','🍎🥦🌾🧃'],salon:['#FBF3FF','#4A1D6A','#F2A6FF','💇💅💄🪞'],gym:['#F2F2F2','#17171C','#D4FF3F','🏋️💪🥤👟'],clinic:['#EFF8FF','#0B4F7A','#6FE7DD','🩺💊🦷❤️'],fashion:['#FAF7F5','#2B2024','#E8B4A0','👗👜👠🕶️'],jewellery:['#FBF8EF','#3B1F3F','#E6C15A','💍👑📿💎'],electronics:['#F0F3FF','#101B4D','#4DE1FF','📱💻🎧⌚'],auto:['#F5F6F7','#232B33','#FF5A36','🚗🏍️🔧🛞'],hotel:['#F3F7F6','#12343B','#E1B382','🏨🛎️🛏️🧳'],education:['#F4F6FF','#27348B','#FFD23F','📚🎓✏️🏆'],flowers:['#F7FBF4','#37562B','#FF8FA3','💐🌹🌻🪴'],general:['#F2F7FA','#174A75','#16A6A0','🛍️🎁⭐🛒']};
+const THEMES={dairy:['#F1F8F3','#0F3D2E','#FFC93C','🥛🧈🧀🍦'],restaurant:['#FFF6F0','#7A1F1F','#FF9F1C','🍛🍲🥘🫓'],cafe:['#F7F1EA','#3E2723','#D7A86E','☕🥐🍰🍪'],bakery:['#FFF5F7','#8E3B5A','#FFC2D1','🎂🧁🍞🥨'],sweets:['#FFF8E7','#8A2D0B','#FFB000','🍬🍮🍩🪔'],grocery:['#F4FAEE','#2E5E1E','#F4D35E','🍎🥦🌾🧃'],salon:['#FBF3FF','#4A1D6A','#F2A6FF','💇💅💄🪞'],gym:['#F2F7FA','#174A75','#16A6A0','🏋️💪🥤👟'],clinic:['#EFF8FF','#0B4F7A','#6FE7DD','🩺💊🦷❤️'],fashion:['#FAF7F5','#2B2024','#E8B4A0','👗👜👠🕶️'],jewellery:['#FBF8EF','#3B1F3F','#E6C15A','💍👑📿💎'],electronics:['#F0F3FF','#101B4D','#4DE1FF','📱💻🎧⌚'],auto:['#F5F6F7','#232B33','#FF5A36','🚗🏍️🔧🛞'],hotel:['#F3F7F6','#12343B','#E1B382','🏨🛎️🛏️🧳'],education:['#F4F6FF','#27348B','#FFD23F','📚🎓✏️🏆'],flowers:['#F7FBF4','#37562B','#FF8FA3','💐🌹🌻🪴'],general:['#F2F7FA','#174A75','#16A6A0','🛍️🎁⭐🛒']};
 let GOOGLE_REVIEW_URL = 'https://www.google.com/maps';
 const labels = {1:'Not good',2:'Could be better',3:'It was okay',4:'Good',5:'Excellent!'};
 
@@ -465,7 +468,7 @@ function apply(c){
   $('again2').href=GOOGLE_REVIEW_URL; $('googleDirect').href=GOOGLE_REVIEW_URL;
   ['igTop','igBottom'].forEach(id=>{const x=$(id);x.hidden=false;x.style.display='';x.href=safe(c.instagram)?c.instagram:'https://www.instagram.com/';x.textContent=id==='igTop'?'📸 Follow us':'📸 Instagram'});
   $('info').textContent=[c.offer&&'🎁 '+c.offer,c.address,c.hours].filter(Boolean).join(' | ');
-  const L=[['📞 Call',c.phone&&'tel:'+c.phone],['💬 WhatsApp',c.whatsapp&&'https://wa.me/'+c.whatsapp.replace(/\D/g,'')],['📍 Map',c.maps||'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name)],['▶️ YouTube',safe(c.youtube)?c.youtube:'https://www.youtube.com/'],['👍 Facebook',safe(c.facebook)?c.facebook:'https://www.facebook.com/'],['🌐 Website',c.website],['📋 Menu',c.menu],['💸 Pay by UPI',c.upi&&'upi://pay?pa='+encodeURIComponent(c.upi)],...(c.more||'').split('\n').map(l=>l.split('|').map(x=>x.trim()))];
+  const L=[['📸 Instagram',safe(c.instagram)?c.instagram:'https://www.instagram.com/'],['👍 Facebook',safe(c.facebook)?c.facebook:'https://www.facebook.com/'],['▶️ YouTube',safe(c.youtube)?c.youtube:'https://www.youtube.com/'],['📍 Google Maps',c.maps||'https://www.google.com/maps/search/'+encodeURIComponent(CFG.name)],['📞 Call',c.phone&&'tel:'+c.phone],['💬 WhatsApp',c.whatsapp&&'https://wa.me/'+c.whatsapp.replace(/\D/g,'')],['🌐 Website',c.website],['📋 Menu',c.menu],['💸 Pay by UPI',c.upi&&'upi://pay?pa='+encodeURIComponent(c.upi)],...(c.more||'').split('\n').map(l=>l.split('|').map(x=>x.trim()))];
   $('links').replaceChildren(...L.filter(x=>safe(x[1])).map(x=>Object.assign(document.createElement('a'),{className:'btn ghost',textContent:x[0],href:x[1],target:'_blank',rel:'noopener'})));
 }
 function start(c){apply(c);log('tap')}
