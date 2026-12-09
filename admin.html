@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7f5"><title>Review Studio · Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#18251f;--muted:#718078;--line:#e6ece8;--bg:#f5f7f5;--green:#174b37;--green2:#23694a;--gold:#f1c75b;--white:#fff;--shadow:0 16px 50px #1b33200d}
+:root{--ink:#18251f;--muted:#718078;--line:#e6ece8;--bg:#f2f7fa;--green:#174a75;--green2:#216b83;--gold:#16a6a0;--white:#fff;--shadow:0 16px 50px #1b33200d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);position:sticky;top:0;z-index:10}
 .logo{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}.logo b{font:800 17px Manrope}.logo small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
@@ -68,9 +68,9 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 <div class="field"><label for="expiry">PAGE EXPIRY (OPTIONAL)</label><input id="expiry" type="date"></div>
 <div class="field"><label for="theme">PAGE THEME</label><select id="theme"></select></div>
 <div class="field"><label for="emojis">FEATURE ICONS / EMOJIS</label><input id="emojis" placeholder="☕🥐🍰✨"></div>
-<div class="field"><label for="bg">BACKGROUND COLOUR</label><input id="bg" type="color" value="#f6f7fb"></div>
-<div class="field"><label for="p">PRIMARY COLOUR</label><input id="p" type="color" value="#1f2a44"></div>
-<div class="field"><label for="a">ACCENT COLOUR</label><input id="a" type="color" value="#ffc93c"></div>
+<div class="field"><label for="bg">BACKGROUND COLOUR</label><input id="bg" type="color" value="#f2f7fa"></div>
+<div class="field"><label for="p">PRIMARY COLOUR</label><input id="p" type="color" value="#174a75"></div>
+<div class="field"><label for="a">ACCENT COLOUR</label><input id="a" type="color" value="#16a6a0"></div>
 </div></details>
 <div class="actions"><button class="btn primary" id="save">Create review page →</button><button class="btn secondary" id="copy" hidden>Copy page link</button></div>
 <div class="message" id="saveMsg" role="status"></div>
@@ -83,7 +83,7 @@ details.advanced{border-top:1px solid var(--line);margin-top:18px;padding-top:15
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const THEMES={general:['#F6F7FB','#1F2A44','#FFC93C','🛍️🎁⭐🛒'],restaurant:['#FFF6F0','#7A1F1F','#FF9F1C','🍛🍲🥘🫓'],cafe:['#F7F1EA','#3E2723','#D7A86E','☕🥐🍰🍪'],bakery:['#FFF5F7','#8E3B5A','#FFC2D1','🎂🧁🍞🥨'],sweets:['#FFF8E7','#8A2D0B','#FFB000','🍬🍮🍩🪔'],grocery:['#F4FAEE','#2E5E1E','#F4D35E','🍎🥦🌾🧃'],salon:['#FBF3FF','#4A1D6A','#F2A6FF','💇💅💄🪞'],gym:['#F2F2F2','#17171C','#D4FF3F','🏋️💪🥤👟'],clinic:['#EFF8FF','#0B4F7A','#6FE7DD','🩺💊🦷❤️'],fashion:['#FAF7F5','#2B2024','#E8B4A0','👗👜👠🕶️'],jewellery:['#FBF8EF','#3B1F3F','#E6C15A','💍👑📿💎'],electronics:['#F0F3FF','#101B4D','#4DE1FF','📱💻🎧⌚'],auto:['#F5F6F7','#232B33','#FF5A36','🚗🏍️🔧🛞'],hotel:['#F3F7F6','#12343B','#E1B382','🏨🛎️🛏️🧳'],education:['#F4F6FF','#27348B','#FFD23F','📚🎓✏️🏆'],flowers:['#F7FBF4','#37562B','#FF8FA3','💐🌹🌻🪴']};
+const THEMES={general:['#F2F7FA','#174A75','#16A6A0','🛍️🎁⭐🛒'],restaurant:['#FFF6F0','#7A1F1F','#FF9F1C','🍛🍲🥘🫓'],cafe:['#F7F1EA','#3E2723','#D7A86E','☕🥐🍰🍪'],bakery:['#FFF5F7','#8E3B5A','#FFC2D1','🎂🧁🍞🥨'],sweets:['#FFF8E7','#8A2D0B','#FFB000','🍬🍮🍩🪔'],grocery:['#F4FAEE','#2E5E1E','#F4D35E','🍎🥦🌾🧃'],salon:['#FBF3FF','#4A1D6A','#F2A6FF','💇💅💄🪞'],gym:['#F2F2F2','#17171C','#D4FF3F','🏋️💪🥤👟'],clinic:['#EFF8FF','#0B4F7A','#6FE7DD','🩺💊🦷❤️'],fashion:['#FAF7F5','#2B2024','#E8B4A0','👗👜👠🕶️'],jewellery:['#FBF8EF','#3B1F3F','#E6C15A','💍👑📿💎'],electronics:['#F0F3FF','#101B4D','#4DE1FF','📱💻🎧⌚'],auto:['#F5F6F7','#232B33','#FF5A36','🚗🏍️🔧🛞'],hotel:['#F3F7F6','#12343B','#E1B382','🏨🛎️🛏️🧳'],education:['#F4F6FF','#27348B','#FFD23F','📚🎓✏️🏆'],flowers:['#F7FBF4','#37562B','#FF8FA3','💐🌹🌻🪴']};
 const fields=['id','name','type','tagline','address','phone','whatsapp','hours','products','website','instagram','facebook','youtube','logo','offer','menu','upi','reviewUrl','more','expiry','theme','emojis','bg','p','a'];
 const defaults={theme:'general'};
 let locked=false,currentId='',currentLink='',qr=null,loadTimer=null;
